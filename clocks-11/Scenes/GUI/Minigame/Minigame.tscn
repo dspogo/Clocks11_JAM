@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dglib8yvh47ql"]
+
+[ext_resource type="Script" uid="uid://bxuq6plbbsxu4" path="res://Scenes/GUI/Minigame/spin_minigame_main.gd" id="1_m47xy"]
+[ext_resource type="Script" uid="uid://b4rlioowisjmt" path="res://Scenes/GUI/Minigame/spin_minigame_ui.gd" id="2_naux1"]
+[ext_resource type="Script" uid="uid://baup5q4x67wdq" path="res://Utils/Minigame/spin_minigame_mod.gd" id="2_v1npe"]
+
+[node name="Minigame" type="Node2D" unique_id=46214155 node_paths=PackedStringArray("ui", "mod")]
+script = ExtResource("1_m47xy")
+ui = NodePath("SpinMinigameUI")
+mod = NodePath("SpinMinigameMod")
+
+[node name="SpinMinigameUI" type="Node2D" parent="." unique_id=1043708171]
+script = ExtResource("2_naux1")
+color = Color(0.057621144, 0.027194533, 7.3700214e-08, 1)
+plr_color = Color(0.9985433, 0.97158366, 0.974611, 1)
+hit_color = Color(0.99959224, 0.9479216, 0.9459371, 1)
+metadata/_custom_type_script = "uid://b4rlioowisjmt"
+
+[node name="SpinMinigameMod" type="Node" parent="." unique_id=1866343634]
+script = ExtResource("2_v1npe")
+metadata/_custom_type_script = "uid://baup5q4x67wdq"
