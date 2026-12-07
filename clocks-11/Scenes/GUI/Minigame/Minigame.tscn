@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dglib8yvh47ql"]
 
-[ext_resource type="Script" uid="uid://bxuq6plbbsxu4" path="res://Scenes/GUI/Minigame/spin_minigame_main.gd" id="1_m47xy"]
-[ext_resource type="Script" uid="uid://b4rlioowisjmt" path="res://Scenes/GUI/Minigame/spin_minigame_ui.gd" id="2_naux1"]
-[ext_resource type="Script" uid="uid://baup5q4x67wdq" path="res://Utils/Minigame/spin_minigame_mod.gd" id="2_v1npe"]
+[ext_resource type="Script" uid="uid://bxuq6plbbsxu4" path="res://Scenes/GUI/Minigame/clock_minigame_main.gd" id="1_m47xy"]
+[ext_resource type="Script" uid="uid://b4rlioowisjmt" path="res://Scenes/GUI/Minigame/clock_minigame_ui.gd" id="2_naux1"]
+[ext_resource type="Script" uid="uid://baup5q4x67wdq" path="res://Utils/Minigame/clock_minigame_mod.gd" id="2_v1npe"]
 
 [node name="Minigame" type="Node2D" unique_id=46214155 node_paths=PackedStringArray("ui", "mod")]
 script = ExtResource("1_m47xy")

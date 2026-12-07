@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="GamePath" format=3 uid="uid://y2hqg258gskv"]
+
+[ext_resource type="Script" uid="uid://dylpm1s0gvren" path="res://Utils/GamePath/game_path_level.gd" id="1_7dms0"]
+[ext_resource type="Script" uid="uid://e8xxvjfyxwxx" path="res://Utils/GamePath/game_path.gd" id="2_7dms0"]
+[ext_resource type="Resource" uid="uid://8as35j2167i3" path="res://Utils/Entities/Clock/DefaultClock.tres" id="2_14we8"]
+
+[sub_resource type="Resource" id="Resource_f7340"]
+script = ExtResource("1_7dms0")
+what = ExtResource("2_14we8")
+metadata/_custom_type_script = "uid://dylpm1s0gvren"
+
+[sub_resource type="Resource" id="Resource_1cemh"]
+script = ExtResource("1_7dms0")
+metadata/_custom_type_script = "uid://dylpm1s0gvren"
+
+[sub_resource type="Resource" id="Resource_v17xi"]
+script = ExtResource("1_7dms0")
+type = 1
+metadata/_custom_type_script = "uid://dylpm1s0gvren"
+
+[sub_resource type="Resource" id="Resource_n0exb"]
+script = ExtResource("1_7dms0")
+metadata/_custom_type_script = "uid://dylpm1s0gvren"
+
+[sub_resource type="Resource" id="Resource_7nlyv"]
+script = ExtResource("1_7dms0")
+metadata/_custom_type_script = "uid://dylpm1s0gvren"
+
+[sub_resource type="Resource" id="Resource_syl2f"]
+script = ExtResource("1_7dms0")
+type = 2
+metadata/_custom_type_script = "uid://dylpm1s0gvren"
+
+[sub_resource type="Resource" id="Resource_btrtp"]
+script = ExtResource("1_7dms0")
+type = 1
+metadata/_custom_type_script = "uid://dylpm1s0gvren"
+
+[sub_resource type="Resource" id="Resource_bb6l3"]
+script = ExtResource("1_7dms0")
+metadata/_custom_type_script = "uid://dylpm1s0gvren"
+
+[sub_resource type="Resource" id="Resource_iwi13"]
+script = ExtResource("1_7dms0")
+metadata/_custom_type_script = "uid://dylpm1s0gvren"
+
+[sub_resource type="Resource" id="Resource_gm6ua"]
+script = ExtResource("1_7dms0")
+type = 1
+metadata/_custom_type_script = "uid://dylpm1s0gvren"
+
+[sub_resource type="Resource" id="Resource_fiv8f"]
+script = ExtResource("1_7dms0")
+type = 2
+metadata/_custom_type_script = "uid://dylpm1s0gvren"
+
+[resource]
+script = ExtResource("2_7dms0")
+path = Array[ExtResource("1_7dms0")]([SubResource("Resource_f7340"), SubResource("Resource_1cemh"), SubResource("Resource_v17xi"), SubResource("Resource_n0exb"), SubResource("Resource_7nlyv"), SubResource("Resource_syl2f"), SubResource("Resource_btrtp"), SubResource("Resource_bb6l3"), SubResource("Resource_iwi13"), SubResource("Resource_gm6ua"), SubResource("Resource_fiv8f")])
+metadata/_custom_type_script = "uid://e8xxvjfyxwxx"

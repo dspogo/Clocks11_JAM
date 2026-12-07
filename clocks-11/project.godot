@@ -15,6 +15,10 @@ run/main_scene="uid://dt8b1kivy7jxd"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Globals="*uid://bmve80ferffyb"
+
 [display]
 
 window/stretch/mode="canvas_items"
@@ -28,7 +32,8 @@ folder_colors={
 "res://Scenes/GUI/": "teal",
 "res://Scenes/MainScenes/": "red",
 "res://Utils/": "purple",
-"res://Utils/Entities/": "green"
+"res://Utils/Entities/": "green",
+"res://Utils/Globals/": "gray"
 }
 
 [input]

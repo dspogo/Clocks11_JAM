@@ -1,3 +1,59 @@
 [gd_scene format=3 uid="uid://dt8b1kivy7jxd"]
 
-[node name="Main" type="Node2D" unique_id=700935859]
+[ext_resource type="Script" uid="uid://bh1q4qfripd3x" path="res://Scenes/MainScenes/main.gd" id="1_e6bh8"]
+[ext_resource type="Script" uid="uid://bxuq6plbbsxu4" path="res://Scenes/GUI/Minigame/clock_minigame_main.gd" id="2_cu6va"]
+[ext_resource type="Resource" uid="uid://y2hqg258gskv" path="res://Scenes/MainScenes/GamePath/levels.tres" id="2_v17xi"]
+[ext_resource type="Script" uid="uid://baup5q4x67wdq" path="res://Utils/Minigame/clock_minigame_mod.gd" id="3_f7340"]
+[ext_resource type="Script" uid="uid://b4rlioowisjmt" path="res://Scenes/GUI/Minigame/clock_minigame_ui.gd" id="4_1cemh"]
+[ext_resource type="Script" uid="uid://358slcqi1fae" path="res://Utils/Entities/player.gd" id="5_1cemh"]
+
+[node name="Main" type="Node2D" unique_id=700935859 node_paths=PackedStringArray("player", "clock_minigame")]
+script = ExtResource("1_e6bh8")
+player = NodePath("Player")
+clock_minigame = NodePath("ClockMinigame")
+game_path = ExtResource("2_v17xi")
+
+[node name="ClockMinigame" type="Node2D" parent="." unique_id=2118346290 node_paths=PackedStringArray("ui", "mod")]
+script = ExtResource("2_cu6va")
+ui = NodePath("ClockMinigameUI")
+mod = NodePath("ClockMinigameMod")
+metadata/_custom_type_script = "uid://bxuq6plbbsxu4"
+
+[node name="ClockMinigameMod" type="Node" parent="ClockMinigame" unique_id=316825564]
+script = ExtResource("3_f7340")
+metadata/_custom_type_script = "uid://baup5q4x67wdq"
+
+[node name="ClockMinigameUI" type="Node2D" parent="ClockMinigame" unique_id=2030891393]
+script = ExtResource("4_1cemh")
+hit_color = Color(0.9993209, 0.9096204, 0.90639704, 1)
+metadata/_custom_type_script = "uid://b4rlioowisjmt"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=34872487]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1024370021]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Indication" type="Label" parent="CanvasLayer/Control" unique_id=206210845]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -11.5
+offset_right = 48.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "START -"
+
+[node name="Player" type="Node" parent="." unique_id=376034538]
+script = ExtResource("5_1cemh")
+metadata/_custom_type_script = "uid://358slcqi1fae"

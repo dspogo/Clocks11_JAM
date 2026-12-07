@@ -1,8 +1,8 @@
-class_name SpinMinigameUI extends Node2D
+class_name ClockMinigameUI extends Node2D
 
-var bars: Array[SpinMinigameMod.Bar]
+var bars: Array[ClockMinigameMod.Bar]
 var on_miss: bool
-var player_bar: SpinMinigameMod.Bar
+var player_bar: ClockMinigameMod.Bar
 
 # Drawing variables
 var draw_center: Vector2
@@ -31,7 +31,7 @@ func _draw() -> void:
 		var outline_angle: float = outline_size / radius / 2.5
 		
 		# Draw all bars
-		for bar: SpinMinigameMod.Bar in bars:
+		for bar: ClockMinigameMod.Bar in bars:
 			if bar == player_bar:
 				continue
 			
@@ -42,11 +42,11 @@ func _draw() -> void:
 			
 			match bar.type:
 				
-				SpinMinigameMod.BarType.HIT_BAR:
+				ClockMinigameMod.BarType.HIT_BAR:
 					draw_arc(draw_center, radius, start_angle - outline_angle, end_angle + outline_angle, 50, outline_color, hit_size + outline_size, true)
 					draw_arc(draw_center, radius, start_angle, end_angle, 50, hit_color, hit_size)
 				
-				SpinMinigameMod.BarType.DEFEND_BAR, SpinMinigameMod.BarType.DEFEND_REVERSE_BAR, SpinMinigameMod.BarType.DEFEND_HEALTHY_BAR:
+				ClockMinigameMod.BarType.DEFEND_BAR, ClockMinigameMod.BarType.DEFEND_REVERSE_BAR, ClockMinigameMod.BarType.DEFEND_HEALTHY_BAR, ClockMinigameMod.BarType.DEFEND_TELEPORT_BAR:
 					var true_size: float = bar.strength * hit_size
 					
 					draw_arc(draw_center, radius, start_angle - outline_angle, end_angle + outline_angle, 50, outline_color, true_size + outline_size, true)
@@ -64,8 +64,8 @@ func _draw() -> void:
 		draw_arc(plr_bar_pos, radius, plr_start_angle, plr_end_angle, 50, plr_color, plr_size)
 
 
-func sync_n_redraw(mod: SpinMinigameMod) -> void:
-	on_miss = mod.miss_time > 0.0
+func sync_n_redraw(mod: ClockMinigameMod) -> void:
+	on_miss = mod.stop_time > 0.0
 	bars = mod.bars
 	player_bar = mod.player_bar
 	

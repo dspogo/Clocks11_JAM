@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Clock" format=3 uid="uid://8as35j2167i3"]
+
+[ext_resource type="Script" uid="uid://c3qjpt2scir77" path="res://Utils/Entities/Clock/clock.gd" id="1_5f861"]
+
+[resource]
+script = ExtResource("1_5f861")
+defences_spawn = 1.0
+defences = Array[int]([4])
+metadata/_custom_type_script = "uid://c3qjpt2scir77"

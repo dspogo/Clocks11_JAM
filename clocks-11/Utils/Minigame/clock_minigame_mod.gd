@@ -1,29 +1,15 @@
-class_name SpinMinigameMod extends Node
-
-signal win
-signal lose
-
+class_name ClockMinigameMod extends Node
 
 const MAX_HEALTH = 11.0
-# TODO ALL MUST BE REPLACED
-# player variables
-const PLAYER_SPEED = 30
-const MISS_COOLDOWN = .3
-const START_HEALTH = 3.0
-# clock variables
-const CLOCK_HEALTH = 100
-const SHRINK_RATE = 1.0 #-width per second
-const NEW_BAR_TIME = 3.0
-
+const DEFAULT_SPEED = 30
+const DEFAULT_START_HEALTH = 3.0
+const DEFAULT_DEFENCE_SPAWN = 3.0
+## Small stop after events for smoother gameplay 
+const EVENT_STOP_TIME = 0.05
 
 # Bar variable and class
-
-enum BarType {PLAYER_BAR, DEFEND_BAR, DEFEND_REVERSE_BAR, DEFEND_HEALTHY_BAR, HIT_BAR}
-const ATTACK_BAR_TYPES: Array[BarType] = [
-	BarType.DEFEND_BAR,
-	BarType.DEFEND_REVERSE_BAR,
-	BarType.DEFEND_HEALTHY_BAR
-	]
+#Prob better way. To add new don't forget to add in clock class and drawing part.
+enum BarType {PLAYER_BAR, DEFEND_BAR, DEFEND_REVERSE_BAR, DEFEND_HEALTHY_BAR, DEFEND_TELEPORT_BAR, HIT_BAR}
 
 class Bar:
 	## Bar's current position TODO (might not be necessary)
@@ -45,34 +31,30 @@ class Bar:
 static func new_bar(bar_type: BarType, bar_strength: int = 1, is_static: bool = true, bar_width: float = 5, position: float = randf() * 100) -> Bar:
 	return Bar.new(position, bar_strength, is_static, bar_width, bar_type)
 
+enum State {PROGRESS, LOSE, WIN, NULL}
 
 ## Defines each bar
 var bars: Array[Bar]
-## Each type of bar and its time until new one
-var bars_time: Dictionary = {
-	BarType.DEFEND_BAR: NEW_BAR_TIME,
-	BarType.HIT_BAR: NEW_BAR_TIME
-}
 var player_bar: Bar
 var clock: Clock
+var defence_spawn_time: float
 var player: Player
+var attack_spawn_time: float
+var health: float
 var speed: float
-var health: float = START_HEALTH
-var miss_time: float = 0.0
+var stop_time: float = 0.0
 var process_game_ready: bool = false
 
 func reset() -> void:
 	bars.clear()
-	bars_time = {
-		BarType.DEFEND_BAR: NEW_BAR_TIME,
-		BarType.HIT_BAR: NEW_BAR_TIME
-	}
 	player_bar = null
 	clock = null
+	defence_spawn_time = DEFAULT_DEFENCE_SPAWN
 	player = null
-	speed = PLAYER_SPEED
-	health = START_HEALTH
-	miss_time = 0.0
+	attack_spawn_time = DEFAULT_DEFENCE_SPAWN
+	health = DEFAULT_START_HEALTH
+	speed = DEFAULT_SPEED
+	stop_time = 0.0
 	process_game_ready = false
 
 
@@ -81,14 +63,14 @@ func spawn_bar(type: BarType) -> void:
 	
 	# Pick random attack
 	if type == BarType.DEFEND_BAR:
-		type = ATTACK_BAR_TYPES.pick_random()
-		print(type)
+		type = clock.defences.pick_random()
+		print("pool: ", clock.defences, " picked: ", BarType.find_key(type))
 	
 	match type:
 		BarType.HIT_BAR:
 			bar = new_bar(BarType.HIT_BAR)
 		
-		BarType.DEFEND_BAR, BarType.DEFEND_REVERSE_BAR:
+		BarType.DEFEND_BAR, BarType.DEFEND_REVERSE_BAR, BarType.DEFEND_TELEPORT_BAR:
 			bar = new_bar(type)
 		
 		# Healthy bar has more resistance
@@ -99,21 +81,26 @@ func spawn_bar(type: BarType) -> void:
 		bars.append(bar)
 
 
-func start() -> void:
+func start(who: Player, what: Clock) -> void:
 	reset()
 	
 	process_game_ready = true
-	#player = who
-	#clock = what
+	player = who
+	clock = what
+	speed = player.bar_speed
+	health = player.start_health
+	defence_spawn_time = clock.defences_spawn
+	attack_spawn_time = player.attack_spawn
 	
 	# Create the player bar
-	player_bar = new_bar(BarType.PLAYER_BAR, -1, false)
+	player_bar = new_bar(BarType.PLAYER_BAR, -1, false, player.bar_width)
 	bars.append(player_bar)
 
 
-func update(delta: float) -> void:
+## like process. Returns if the player is on the game
+func update(delta: float) -> State:
 	if not process_game_ready:
-		return
+		return State.NULL
 	
 	var bars_to_erase: Array[Bar]
 	
@@ -124,20 +111,20 @@ func update(delta: float) -> void:
 			
 			# Player bar: Just move foward every frame or handle miss
 			BarType.PLAYER_BAR:
-				if miss_time > 0.0:
-					miss_time -= delta
+				if stop_time > 0.0:
+					stop_time -= delta
 				else:
 					bar.position += speed * delta
 			
 			BarType.HIT_BAR:
-				bar.width -= SHRINK_RATE * delta
+				bar.width -= clock.defences_shrink_rate * delta
 				
 				if bar.width <= 0.0:
 					bars_to_erase.append(bar)
 			
 			#Removes health if reaches end
-			BarType.DEFEND_BAR, BarType.DEFEND_REVERSE_BAR, BarType.DEFEND_HEALTHY_BAR:
-				bar.width -= SHRINK_RATE * delta
+			BarType.DEFEND_BAR, BarType.DEFEND_REVERSE_BAR, BarType.DEFEND_HEALTHY_BAR, BarType.DEFEND_TELEPORT_BAR:
+				bar.width -= clock.defences_shrink_rate * delta
 				
 				if bar.width <= 0.0:
 					health -= 1.0
@@ -145,36 +132,39 @@ func update(delta: float) -> void:
 		
 		# Make sure bar is inside the interval.
 		if not bar.is_static:
-			if bar.position > (100.0 + bar.width / 2):
-				bar.position = bar.width / 2
-			
-			elif bar.position < (0.0 - bar.width / 2):
-				bar.position = 100 - bar.width / 2
+			bar.position = fposmod(bar.position, 100.0)
 	
 	if bars_to_erase.size():
 		for bar: Bar in bars_to_erase:
 			bars.erase(bar)
 	
 	# Create new bars
-	for type: BarType in bars_time:
-		bars_time[type] -= delta
-		
-		if bars_time[type] <= 0.0:
-			spawn_bar(type)
-			bars_time[type] = NEW_BAR_TIME
+	defence_spawn_time -= delta
+	attack_spawn_time -= delta
+	
+	if defence_spawn_time <= 0.0:
+		# spawns a random defence from the clock's defences
+		spawn_bar(BarType.DEFEND_BAR)
+		defence_spawn_time = clock.defences_spawn
+	
+	elif attack_spawn_time <= 0.0:
+		spawn_bar(BarType.HIT_BAR)
+		attack_spawn_time = player.attack_spawn
 	
 	if health >= MAX_HEALTH:
-		win.emit()
+		return State.WIN
+	
+	elif health < 0.0:
+		return State.LOSE
+	
+	return State.PROGRESS
 
 
 func action() -> void:
-	if miss_time > 0.0:
+	if stop_time > 0.0:
 		return
 	if not process_game_ready:
 		return
-	
-	var plr_pos_left: float = player_bar.position - player_bar.width / 2
-	var plr_pos_right: float = player_bar.position + player_bar.width / 2
 	
 	var on_bar: bool = false
 	var bars_to_erase: Array[Bar]
@@ -183,7 +173,9 @@ func action() -> void:
 		if bar == player_bar:
 			continue
 		
-		if ((bar.position - bar.width / 2) < plr_pos_right) and ((bar.position + bar.width / 2) > plr_pos_left):
+		var distance: float = absf(fposmod(bar.position - player_bar.position + 50.0, 100.0) - 50.0)
+		
+		if distance < (bar.width + player_bar.width) / 2:
 			on_bar = true
 			match bar.type:
 				
@@ -201,6 +193,15 @@ func action() -> void:
 					bars_to_erase.append(bar)
 					
 					speed = - speed
+				
+				# Teleport to the other half
+				BarType.DEFEND_TELEPORT_BAR:
+					bars_to_erase.append(bar)
+					
+					player_bar.position = fposmod(bar.position + 50.0, 100.0)
+					
+					stop_time = EVENT_STOP_TIME
+			
 	
 	if on_bar:
 		if bars_to_erase.size():
@@ -208,4 +209,4 @@ func action() -> void:
 				bars.erase(bar)
 		
 	else: # Players isn't on bar so a miss
-		miss_time = MISS_COOLDOWN
+		stop_time = player.miss_cooldown
