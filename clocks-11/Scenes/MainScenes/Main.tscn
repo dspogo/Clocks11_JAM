@@ -1,32 +1,17 @@
 [gd_scene format=3 uid="uid://dt8b1kivy7jxd"]
 
 [ext_resource type="Script" uid="uid://bh1q4qfripd3x" path="res://Scenes/MainScenes/main.gd" id="1_e6bh8"]
-[ext_resource type="Script" uid="uid://bxuq6plbbsxu4" path="res://Scenes/GUI/Minigame/clock_minigame_main.gd" id="2_cu6va"]
 [ext_resource type="Resource" uid="uid://y2hqg258gskv" path="res://Scenes/MainScenes/GamePath/levels.tres" id="2_v17xi"]
-[ext_resource type="Script" uid="uid://baup5q4x67wdq" path="res://Utils/Minigame/clock_minigame_mod.gd" id="3_f7340"]
-[ext_resource type="Script" uid="uid://b4rlioowisjmt" path="res://Scenes/GUI/Minigame/clock_minigame_ui.gd" id="4_1cemh"]
 [ext_resource type="Script" uid="uid://358slcqi1fae" path="res://Utils/Entities/player.gd" id="5_1cemh"]
+[ext_resource type="PackedScene" uid="uid://dglib8yvh47ql" path="res://Scenes/GUI/Minigame/Minigame.tscn" id="6_n0exb"]
 
 [node name="Main" type="Node2D" unique_id=700935859 node_paths=PackedStringArray("player", "clock_minigame")]
 script = ExtResource("1_e6bh8")
 player = NodePath("Player")
-clock_minigame = NodePath("ClockMinigame")
+clock_minigame = NodePath("Minigame")
 game_path = ExtResource("2_v17xi")
 
-[node name="ClockMinigame" type="Node2D" parent="." unique_id=2118346290 node_paths=PackedStringArray("ui", "mod")]
-script = ExtResource("2_cu6va")
-ui = NodePath("ClockMinigameUI")
-mod = NodePath("ClockMinigameMod")
-metadata/_custom_type_script = "uid://bxuq6plbbsxu4"
-
-[node name="ClockMinigameMod" type="Node" parent="ClockMinigame" unique_id=316825564]
-script = ExtResource("3_f7340")
-metadata/_custom_type_script = "uid://baup5q4x67wdq"
-
-[node name="ClockMinigameUI" type="Node2D" parent="ClockMinigame" unique_id=2030891393]
-script = ExtResource("4_1cemh")
-hit_color = Color(0.9993209, 0.9096204, 0.90639704, 1)
-metadata/_custom_type_script = "uid://b4rlioowisjmt"
+[node name="Minigame" parent="." unique_id=46214155 instance=ExtResource("6_n0exb")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=34872487]
 

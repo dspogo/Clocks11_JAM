@@ -6,12 +6,12 @@ var player_bar: ClockMinigameMod.Bar
 
 # Drawing variables
 var draw_center: Vector2
-var radius: float = 200.0
+var radius: float = 125.0
 @export_group("Visual")
 @export var color: Color = Color.BLANCHED_ALMOND
 @export var thickness: float = 5
 @export var plr_color: Color = Color.BLACK
-@export var plr_size: float = 10
+@export var plr_size: float = 20
 @export var shake_amplitude: float = .008
 @export var hit_size: float = 10
 @export var hit_color: Color = Color.CRIMSON

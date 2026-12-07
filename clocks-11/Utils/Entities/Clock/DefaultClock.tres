@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_5f861")
-defences_spawn = 1.0
+defences_spawn = 50.0
 defences = Array[int]([4])
 metadata/_custom_type_script = "uid://c3qjpt2scir77"
