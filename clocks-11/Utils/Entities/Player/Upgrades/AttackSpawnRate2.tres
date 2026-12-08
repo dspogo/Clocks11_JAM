@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PlayerUpgrade" format=3 uid="uid://cdmt83opoexg6"]
+
+[ext_resource type="Script" uid="uid://cx5fvcwcfisds" path="res://Utils/UpgradesPerks/player_upgrade.gd" id="1_dlogt"]
+
+[resource]
+script = ExtResource("1_dlogt")
+upgrade_name = "Faster Repairs"
+description = "Attack bars spawn rate is lowered by 0.4 seconds"
+stat = 2
+amount = -0.4
+metadata/_custom_type_script = "uid://cx5fvcwcfisds"

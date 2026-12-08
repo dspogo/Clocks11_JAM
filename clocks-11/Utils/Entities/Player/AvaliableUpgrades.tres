@@ -7,8 +7,11 @@
 [ext_resource type="Resource" uid="uid://bhreh6sy3j1mm" path="res://Utils/Entities/Player/Upgrades/MissCooldownUpgrade.tres" id="5_kowj5"]
 [ext_resource type="Resource" uid="uid://dutl3tx4snr85" path="res://Utils/Entities/Player/Upgrades/SpeedUpgrade.tres" id="6_bw6nf"]
 [ext_resource type="Resource" uid="uid://ctuiyma241tcs" path="res://Utils/Entities/Player/Upgrades/WidthUpgrade.tres" id="7_p5xu0"]
+[ext_resource type="Resource" uid="uid://cdmt83opoexg6" path="res://Utils/Entities/Player/Upgrades/AttackSpawnRate2.tres" id="8_bw6nf"]
+[ext_resource type="Resource" uid="uid://bi5l324s7xdrj" path="res://Utils/Entities/Player/Upgrades/SpeedUpgrade2.tres" id="9_p5xu0"]
+[ext_resource type="Resource" uid="uid://b56stmd13uru" path="res://Utils/Entities/Player/Upgrades/WidthUpgrade2.tres" id="10_vjtdy"]
 
 [resource]
 script = ExtResource("1_1wxk1")
-upgrades = Array[ExtResource("2_knyik")]([ExtResource("3_hjqfx"), ExtResource("4_f6kvf"), ExtResource("5_kowj5"), ExtResource("6_bw6nf"), ExtResource("7_p5xu0")])
+upgrades = Array[ExtResource("2_knyik")]([ExtResource("3_hjqfx"), ExtResource("4_f6kvf"), ExtResource("5_kowj5"), ExtResource("6_bw6nf"), ExtResource("7_p5xu0"), ExtResource("8_bw6nf"), ExtResource("9_p5xu0"), ExtResource("10_vjtdy")])
 metadata/_custom_type_script = "uid://b58hsri3pn57i"

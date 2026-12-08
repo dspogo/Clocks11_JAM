@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PlayerUpgrade" format=3 uid="uid://b56stmd13uru"]
+
+[ext_resource type="Script" uid="uid://cx5fvcwcfisds" path="res://Utils/UpgradesPerks/player_upgrade.gd" id="1_p1740"]
+
+[resource]
+script = ExtResource("1_p1740")
+upgrade_name = "Fatter Screwdriver"
+description = "Enlarges the player's bar by 15 %"
+amount = 0.15
+metadata/_custom_type_script = "uid://cx5fvcwcfisds"

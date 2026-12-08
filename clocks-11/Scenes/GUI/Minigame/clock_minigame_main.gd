@@ -3,9 +3,10 @@ class_name ClockMinigame extends Node2D
 signal win
 signal lose
 
+@onready var clock_outer: Sprite2D = $Clock/ClockBg/ClockOuter
 @onready var clock_node: Node2D = $Clock
 @onready var hour_pointer: Sprite2D = $Clock/HourPointer
-@onready var  minute_pointer: Sprite2D = $Clock/ClockBg/MinutePointer
+@onready var  minute_pointer: Sprite2D = $Clock/MinutePointer
 
 @export var ui: ClockMinigameUI
 @export var mod: ClockMinigameMod
@@ -21,6 +22,9 @@ func start(player: Player, clock: Clock) -> void:
 	
 	if hour_pointer_tween:
 		hour_pointer_tween.kill()
+	
+	if clock.clock_sprite:
+		clock_outer.texture = clock.clock_sprite
 	
 	last_time = 0
 	hour_pointer.rotation = 0.0

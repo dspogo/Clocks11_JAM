@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Clock" format=3 uid="uid://c2w6nryky3o4c"]
+
+[ext_resource type="Texture2D" uid="uid://sto4tvie62ag" path="res://Assets/Clock/ClockOuter/GhostClock.png" id="1_c51r2"]
+[ext_resource type="Script" uid="uid://c3qjpt2scir77" path="res://Utils/Entities/Clock/clock.gd" id="2_5uxvt"]
+
+[resource]
+script = ExtResource("2_5uxvt")
+clock_sprite = ExtResource("1_c51r2")
+forced_starting_health = 1.0
+defences_spawn = 5.0
+defences_damage = 2.0
+defences = Array[int]([1])
+metadata/_custom_type_script = "uid://c3qjpt2scir77"

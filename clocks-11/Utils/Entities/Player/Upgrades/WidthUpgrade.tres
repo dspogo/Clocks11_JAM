@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_lxb7l")
-upgrade_name = "Fatter Screwdriver"
-description = "Enlarges the player's bar by 15 %"
-amount = 0.15
+upgrade_name = "Gym Workout"
+description = "Enlarges the player's bar by 10 %"
+amount = 0.1
 metadata/_custom_type_script = "uid://cx5fvcwcfisds"

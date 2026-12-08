@@ -4,9 +4,9 @@
 
 [resource]
 script = ExtResource("1_1bibd")
-upgrade_name = "Sloth Worker"
-description = "Bar moves 10% slower (May be a nerf)"
+upgrade_name = "Oil"
+description = "Bar moves 10% faster (May be a nerf)"
 stat = 1
 amount = 0.0
-multiplier = 0.9
+multiplier = 1.1
 metadata/_custom_type_script = "uid://cx5fvcwcfisds"

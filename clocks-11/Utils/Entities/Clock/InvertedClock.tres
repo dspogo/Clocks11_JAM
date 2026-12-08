@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Clock" format=3 uid="uid://bhh8waaguddll"]
+
+[ext_resource type="Texture2D" uid="uid://dnlav0fmw72yn" path="res://Assets/Clock/ClockOuter/InvertedClock.png" id="1_hnh26"]
+[ext_resource type="Script" uid="uid://c3qjpt2scir77" path="res://Utils/Entities/Clock/clock.gd" id="2_svxut"]
+
+[resource]
+script = ExtResource("2_svxut")
+clock_sprite = ExtResource("1_hnh26")
+defences = Array[int]([2])
+metadata/_custom_type_script = "uid://c3qjpt2scir77"

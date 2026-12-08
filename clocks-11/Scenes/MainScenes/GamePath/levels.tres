@@ -3,6 +3,12 @@
 [ext_resource type="Script" uid="uid://dylpm1s0gvren" path="res://Utils/GamePath/game_path_level.gd" id="1_7dms0"]
 [ext_resource type="Script" uid="uid://e8xxvjfyxwxx" path="res://Utils/GamePath/game_path.gd" id="2_7dms0"]
 [ext_resource type="Resource" uid="uid://8as35j2167i3" path="res://Utils/Entities/Clock/DefaultClock.tres" id="2_14we8"]
+[ext_resource type="Resource" uid="uid://btrewcggdyrhr" path="res://Utils/Entities/Clock/UniversalClock.tres" id="2_dswg8"]
+[ext_resource type="Resource" uid="uid://suyaqf5d8i2u" path="res://Utils/Entities/Clock/GreenClock.tres" id="3_fd8b8"]
+[ext_resource type="Resource" uid="uid://bhh8waaguddll" path="res://Utils/Entities/Clock/InvertedClock.tres" id="3_pqm6u"]
+[ext_resource type="Resource" uid="uid://bfqsd0vrt86pb" path="res://Utils/Entities/Clock/DefaultClock2.tres" id="5_bxywy"]
+[ext_resource type="Resource" uid="uid://c2w6nryky3o4c" path="res://Utils/Entities/Clock/GhostClock.tres" id="7_su6ip"]
+[ext_resource type="Resource" uid="uid://blk2nvr6axgev" path="res://Utils/Entities/Clock/GoldenClock.tres" id="8_rh7xd"]
 
 [sub_resource type="Resource" id="Resource_f7340"]
 script = ExtResource("1_7dms0")
@@ -11,7 +17,7 @@ metadata/_custom_type_script = "uid://dylpm1s0gvren"
 
 [sub_resource type="Resource" id="Resource_1cemh"]
 script = ExtResource("1_7dms0")
-what = ExtResource("2_14we8")
+what = ExtResource("3_fd8b8")
 metadata/_custom_type_script = "uid://dylpm1s0gvren"
 
 [sub_resource type="Resource" id="Resource_v17xi"]
@@ -21,17 +27,18 @@ metadata/_custom_type_script = "uid://dylpm1s0gvren"
 
 [sub_resource type="Resource" id="Resource_n0exb"]
 script = ExtResource("1_7dms0")
-what = ExtResource("2_14we8")
+what = ExtResource("3_pqm6u")
 metadata/_custom_type_script = "uid://dylpm1s0gvren"
 
 [sub_resource type="Resource" id="Resource_7nlyv"]
 script = ExtResource("1_7dms0")
-what = ExtResource("2_14we8")
+what = ExtResource("5_bxywy")
 metadata/_custom_type_script = "uid://dylpm1s0gvren"
 
 [sub_resource type="Resource" id="Resource_syl2f"]
 script = ExtResource("1_7dms0")
 type = 2
+what = ExtResource("2_dswg8")
 metadata/_custom_type_script = "uid://dylpm1s0gvren"
 
 [sub_resource type="Resource" id="Resource_btrtp"]
@@ -41,10 +48,12 @@ metadata/_custom_type_script = "uid://dylpm1s0gvren"
 
 [sub_resource type="Resource" id="Resource_bb6l3"]
 script = ExtResource("1_7dms0")
+what = ExtResource("7_su6ip")
 metadata/_custom_type_script = "uid://dylpm1s0gvren"
 
 [sub_resource type="Resource" id="Resource_iwi13"]
 script = ExtResource("1_7dms0")
+what = ExtResource("2_dswg8")
 metadata/_custom_type_script = "uid://dylpm1s0gvren"
 
 [sub_resource type="Resource" id="Resource_gm6ua"]
@@ -55,6 +64,7 @@ metadata/_custom_type_script = "uid://dylpm1s0gvren"
 [sub_resource type="Resource" id="Resource_fiv8f"]
 script = ExtResource("1_7dms0")
 type = 2
+what = ExtResource("8_rh7xd")
 metadata/_custom_type_script = "uid://dylpm1s0gvren"
 
 [resource]

@@ -124,7 +124,7 @@ func on_win() -> void:
 	#Add money
 	var money_to_add: float = 11.0 - (minf(player.start_health, next_clock.forced_starting_health) if next_clock.forced_starting_health > 0 else player.start_health)
 	
-	player.money += 5000
+	player.money += money_to_add
 	print(player.money, " $")
 	# Proceed to next level
 	current_level += 1

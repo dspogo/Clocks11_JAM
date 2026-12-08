@@ -86,7 +86,7 @@ func start(who: Player, what: Clock) -> void:
 	player = who
 	clock = what
 	speed = player.bar_speed
-	health = player.start_health
+	health = player.start_health if clock.forced_starting_health < 1 else clock.forced_starting_health
 	defence_spawn_time = clock.defences_spawn
 	attack_spawn_time = player.attack_spawn
 	
