@@ -5,6 +5,7 @@ signal lose
 
 @onready var clock_node: Node2D = $Clock
 @onready var hour_pointer: Sprite2D = $Clock/HourPointer
+@onready var  minute_pointer: Sprite2D = $Clock/ClockBg/MinutePointer
 
 @export var ui: ClockMinigameUI
 @export var mod: ClockMinigameMod
@@ -18,11 +19,13 @@ func start(player: Player, clock: Clock) -> void:
 		push_warning("mod or ui not assigned")
 		return
 	
-	var center = get_viewport().get_visible_rect().size / 2
+	if hour_pointer_tween:
+		hour_pointer_tween.kill()
 	
-	clock_node.position = center
-	
-	ui.draw_center = center
+	last_time = 0
+	hour_pointer.rotation = 0.0
+	animate_clock(player.start_health)
+	center_clock()
 	mod.start(player, clock)
 	ui.sync_n_redraw(mod)
 	ui.visible = true
@@ -44,8 +47,11 @@ func _process(delta: float) -> void:
 	
 	if game_state == mod.State.WIN:
 		win.emit()
+		animate_clock(mod.MAX_HEALTH)
+		return
 	elif game_state == mod.State.LOSE:
 		lose.emit()
+		return
 	
 	var hour = floor(mod.health)
 	
@@ -54,6 +60,11 @@ func _process(delta: float) -> void:
 		animate_clock(hour)
 	
 	last_time = hour
+	
+	if mod.player_bar:
+		var min_target = PI / 60 * mod.player_bar.time
+		minute_pointer.rotation = rotate_toward(minute_pointer.rotation, min_target, delta)
+
 
 func on_action() -> void:
 	mod.action()
@@ -68,3 +79,9 @@ func animate_clock(time: float = floor(mod.health)) -> void:
 	
 	hour_pointer_tween = create_tween()
 	hour_pointer_tween.tween_property(hour_pointer, "rotation", smallest_angle, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+func center_clock() -> void:
+	var center = get_viewport().get_visible_rect().size / 2
+	
+	clock_node.position = center
+	ui.draw_center = center

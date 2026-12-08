@@ -1,8 +1,6 @@
 class_name ClockMinigameMod extends Node
 
 const MAX_HEALTH = 11.0
-const DEFAULT_SPEED = 30
-const DEFAULT_START_HEALTH = 3.0
 const DEFAULT_DEFENCE_SPAWN = 3.0
 ## Small stop after events for smoother gameplay 
 const EVENT_STOP_TIME = 0.05
@@ -18,6 +16,7 @@ class Bar:
 	var width: float
 	var type: BarType
 	## Time "alive"
+	var time: float
 	var strength: int
 	var is_static: bool
 	
@@ -51,9 +50,9 @@ func reset() -> void:
 	clock = null
 	defence_spawn_time = DEFAULT_DEFENCE_SPAWN
 	player = null
-	attack_spawn_time = DEFAULT_DEFENCE_SPAWN
-	health = DEFAULT_START_HEALTH
-	speed = DEFAULT_SPEED
+	attack_spawn_time = player.DEFAULT_ATTACK_SPAWN
+	health = player.DEFAULT_START_HEALTH
+	speed = player.DEFAULT_SPEED
 	stop_time = 0.0
 	process_game_ready = false
 
@@ -64,7 +63,6 @@ func spawn_bar(type: BarType) -> void:
 	# Pick random attack
 	if type == BarType.DEFEND_BAR:
 		type = clock.defences.pick_random()
-		print("pool: ", clock.defences, " picked: ", BarType.find_key(type))
 	
 	match type:
 		BarType.HIT_BAR:
@@ -106,6 +104,8 @@ func update(delta: float) -> State:
 	
 	# Main Logic
 	for bar: Bar in bars:
+		bar.time += delta
+		
 		# Logic for each bar type
 		match bar.type:
 			

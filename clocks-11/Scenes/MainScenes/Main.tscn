@@ -2,20 +2,27 @@
 
 [ext_resource type="Script" uid="uid://bh1q4qfripd3x" path="res://Scenes/MainScenes/main.gd" id="1_e6bh8"]
 [ext_resource type="Resource" uid="uid://y2hqg258gskv" path="res://Scenes/MainScenes/GamePath/levels.tres" id="2_v17xi"]
-[ext_resource type="Script" uid="uid://358slcqi1fae" path="res://Utils/Entities/player.gd" id="5_1cemh"]
+[ext_resource type="Script" uid="uid://cksc8ko8uemyv" path="res://Scenes/MainScenes/fps.gd" id="4_1cemh"]
+[ext_resource type="PackedScene" uid="uid://bp3u1aka8b3c" path="res://Scenes/GUI/Shop/Shop.tscn" id="4_7nlyv"]
+[ext_resource type="Script" uid="uid://358slcqi1fae" path="res://Utils/Entities/Player/player.gd" id="5_1cemh"]
+[ext_resource type="PackedScene" uid="uid://dv6xbkexec3pw" path="res://Scenes/GUI/EndScreen.tscn" id="5_v17xi"]
 [ext_resource type="PackedScene" uid="uid://dglib8yvh47ql" path="res://Scenes/GUI/Minigame/Minigame.tscn" id="6_n0exb"]
+[ext_resource type="Resource" uid="uid://rldbn82tkgmt" path="res://Utils/Entities/Player/AvaliableUpgrades.tres" id="7_n0exb"]
 
-[node name="Main" type="Node2D" unique_id=700935859 node_paths=PackedStringArray("player", "clock_minigame")]
+[node name="Main" type="Node2D" unique_id=700935859 node_paths=PackedStringArray("player", "clock_minigame", "shop")]
 script = ExtResource("1_e6bh8")
 player = NodePath("Player")
 clock_minigame = NodePath("Minigame")
 game_path = ExtResource("2_v17xi")
+shop = NodePath("Shop")
 
 [node name="Minigame" parent="." unique_id=46214155 instance=ExtResource("6_n0exb")]
 
+[node name="Shop" parent="." unique_id=6119290 instance=ExtResource("4_7nlyv")]
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=34872487]
 
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=1024370021]
+[node name="MainUI" type="Control" parent="CanvasLayer" unique_id=1024370021]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -24,7 +31,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Indication" type="Label" parent="CanvasLayer/Control" unique_id=206210845]
+[node name="Indication" type="Label" parent="CanvasLayer/MainUI" unique_id=206210845]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -39,6 +46,42 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "START -"
 
+[node name="FPS" type="Label" parent="CanvasLayer/MainUI" unique_id=596032287]
+layout_mode = 1
+offset_right = 96.0
+offset_bottom = 23.0
+text = "FPS: "
+script = ExtResource("4_1cemh")
+
+[node name="WinScreen" parent="CanvasLayer/MainUI" unique_id=239876694 instance=ExtResource("5_v17xi")]
+visible = false
+layout_mode = 1
+
+[node name="LoseScreen" parent="CanvasLayer/MainUI" unique_id=1244136651 instance=ExtResource("5_v17xi")]
+visible = false
+layout_mode = 1
+
+[node name="Extra" type="Control" parent="CanvasLayer" unique_id=1488954607]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Fade" type="ColorRect" parent="CanvasLayer/Extra" unique_id=1728004965]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.07762883, 0.07762881, 0.07762881, 1)
+
 [node name="Player" type="Node" parent="." unique_id=376034538]
 script = ExtResource("5_1cemh")
+available_upgrades = ExtResource("7_n0exb")
 metadata/_custom_type_script = "uid://358slcqi1fae"

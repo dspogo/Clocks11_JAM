@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PlayerUpgrades" format=3 uid="uid://rldbn82tkgmt"]
+
+[ext_resource type="Script" uid="uid://b58hsri3pn57i" path="res://Utils/UpgradesPerks/upgrades.gd" id="1_1wxk1"]
+[ext_resource type="Script" uid="uid://cx5fvcwcfisds" path="res://Utils/UpgradesPerks/player_upgrade.gd" id="2_knyik"]
+[ext_resource type="Resource" uid="uid://b83fdy8xrvqu8" path="res://Utils/Entities/Player/Upgrades/AttackSpawnRate.tres" id="3_hjqfx"]
+[ext_resource type="Resource" uid="uid://316xxx03yys" path="res://Utils/Entities/Player/Upgrades/HealthUpgrade.tres" id="4_f6kvf"]
+[ext_resource type="Resource" uid="uid://bhreh6sy3j1mm" path="res://Utils/Entities/Player/Upgrades/MissCooldownUpgrade.tres" id="5_kowj5"]
+[ext_resource type="Resource" uid="uid://dutl3tx4snr85" path="res://Utils/Entities/Player/Upgrades/SpeedUpgrade.tres" id="6_bw6nf"]
+[ext_resource type="Resource" uid="uid://ctuiyma241tcs" path="res://Utils/Entities/Player/Upgrades/WidthUpgrade.tres" id="7_p5xu0"]
+
+[resource]
+script = ExtResource("1_1wxk1")
+upgrades = Array[ExtResource("2_knyik")]([ExtResource("3_hjqfx"), ExtResource("4_f6kvf"), ExtResource("5_kowj5"), ExtResource("6_bw6nf"), ExtResource("7_p5xu0")])
+metadata/_custom_type_script = "uid://b58hsri3pn57i"

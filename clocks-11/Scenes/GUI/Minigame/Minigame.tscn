@@ -4,7 +4,9 @@
 [ext_resource type="Script" uid="uid://b4rlioowisjmt" path="res://Scenes/GUI/Minigame/clock_minigame_ui.gd" id="2_naux1"]
 [ext_resource type="Script" uid="uid://baup5q4x67wdq" path="res://Utils/Minigame/clock_minigame_mod.gd" id="2_v1npe"]
 [ext_resource type="Texture2D" uid="uid://546klh3rgwry" path="res://Assets/Clock/ClockBg.png" id="4_4rr4x"]
+[ext_resource type="Texture2D" uid="uid://dufhu7hr3uw8o" path="res://Assets/Clock/MinutePointer.png" id="4_figv6"]
 [ext_resource type="Texture2D" uid="uid://b44ewpsg2qghs" path="res://Assets/Clock/HourPointer.png" id="5_figv6"]
+[ext_resource type="Texture2D" uid="uid://4bxqwsgsf11p" path="res://Assets/Clock/ClockCenter.png" id="5_xsvnd"]
 
 [node name="Minigame" type="Node2D" unique_id=46214155 node_paths=PackedStringArray("ui", "mod")]
 script = ExtResource("1_m47xy")
@@ -17,16 +19,27 @@ metadata/_custom_type_script = "uid://baup5q4x67wdq"
 
 [node name="Clock" type="Node2D" parent="." unique_id=2099409084]
 
-[node name="ClockBg" type="Sprite2D" parent="Clock" unique_id=187024102]
-modulate = Color(0.5931336, 0.59313357, 0.59313357, 1)
+[node name="ClockBg" type="Node2D" parent="Clock" unique_id=1468868135]
+modulate = Color(0.5227242, 0.5227243, 0.5227242, 1)
+
+[node name="ClockBg" type="Sprite2D" parent="Clock/ClockBg" unique_id=187024102]
 scale = Vector2(5, 5)
 texture = ExtResource("4_4rr4x")
+
+[node name="MinutePointer" type="Sprite2D" parent="Clock/ClockBg" unique_id=447396029]
+scale = Vector2(4.9999995, 4.9999995)
+texture = ExtResource("4_figv6")
+
+[node name="ClockCenter" type="Sprite2D" parent="Clock/ClockBg" unique_id=31699716]
+scale = Vector2(4.9999995, 4.9999995)
+texture = ExtResource("5_xsvnd")
 
 [node name="HourPointer" type="Sprite2D" parent="Clock" unique_id=954020418]
 scale = Vector2(5, 5)
 texture = ExtResource("5_figv6")
 
 [node name="SpinMinigameUI" type="Node2D" parent="." unique_id=1043708171]
+visible = false
 script = ExtResource("2_naux1")
 color = Color(0.057621144, 0.027194533, 7.3700214e-08, 1)
 plr_color = Color(0.9985433, 0.97158366, 0.974611, 1)

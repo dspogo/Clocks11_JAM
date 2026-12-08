@@ -11,6 +11,7 @@ metadata/_custom_type_script = "uid://dylpm1s0gvren"
 
 [sub_resource type="Resource" id="Resource_1cemh"]
 script = ExtResource("1_7dms0")
+what = ExtResource("2_14we8")
 metadata/_custom_type_script = "uid://dylpm1s0gvren"
 
 [sub_resource type="Resource" id="Resource_v17xi"]
@@ -20,10 +21,12 @@ metadata/_custom_type_script = "uid://dylpm1s0gvren"
 
 [sub_resource type="Resource" id="Resource_n0exb"]
 script = ExtResource("1_7dms0")
+what = ExtResource("2_14we8")
 metadata/_custom_type_script = "uid://dylpm1s0gvren"
 
 [sub_resource type="Resource" id="Resource_7nlyv"]
 script = ExtResource("1_7dms0")
+what = ExtResource("2_14we8")
 metadata/_custom_type_script = "uid://dylpm1s0gvren"
 
 [sub_resource type="Resource" id="Resource_syl2f"]

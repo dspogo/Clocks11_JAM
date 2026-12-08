@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://clrfvstvomebm"]
+
+[ext_resource type="Script" uid="uid://bon5dalmrsmdv" path="res://Scenes/GUI/MainMenu/menu.gd" id="1_stcdf"]
+[ext_resource type="Script" uid="uid://dkf1g8vskyej" path="res://Scenes/GUI/MainMenu/change_scene.gd" id="2_n85i1"]
+
+[node name="MainMenu" type="Control" unique_id=1721351112]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_stcdf")
+
+[node name="Bg" type="ColorRect" parent="." unique_id=976035484]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.3019608, 0.16862746, 0.19607843, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2055285462]
+layout_mode = 0
+offset_left = 24.0
+offset_right = 199.0
+offset_bottom = 648.0
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="VBoxContainer" unique_id=1271472370 node_paths=PackedStringArray("progress_label")]
+layout_mode = 2
+text = "Play"
+script = ExtResource("2_n85i1")
+game_scene = "uid://dt8b1kivy7jxd"
+progress_label = NodePath("../../Label")
+
+[node name="Fade" type="ColorRect" parent="." unique_id=313628345]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.07762883, 0.07762881, 0.07762881, 1)
+
+[node name="Label" type="Label" parent="." unique_id=161539634]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -158.0
+offset_top = -82.0
+grow_horizontal = 0
+grow_vertical = 0

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PlayerUpgrade" format=3 uid="uid://bhreh6sy3j1mm"]
+
+[ext_resource type="Script" uid="uid://cx5fvcwcfisds" path="res://Utils/UpgradesPerks/player_upgrade.gd" id="1_lxb7l"]
+
+[resource]
+script = ExtResource("1_lxb7l")
+upgrade_name = "Fast Learner"
+description = "Makes the miss cooldown shorter by 30%"
+stat = 3
+amount = 0.0
+multiplier = 0.7
+metadata/_custom_type_script = "uid://cx5fvcwcfisds"

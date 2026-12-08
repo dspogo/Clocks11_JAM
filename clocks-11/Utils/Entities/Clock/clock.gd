@@ -6,6 +6,7 @@ class_name Clock extends Resource
 @export var clock_sprite: Texture2D 
 
 @export_category("Gameplay")
+@export var forced_starting_health: float = -1.0
 ## How much time between the spawn of a defence.
 @export var defences_spawn: float = 3.0
 ## How much it removes ( 1.0 = removes 1 health)

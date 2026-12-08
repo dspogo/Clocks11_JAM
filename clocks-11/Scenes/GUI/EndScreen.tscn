@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dv6xbkexec3pw"]
+
+[ext_resource type="Script" uid="uid://b5784ixkhufdm" path="res://Scenes/GUI/end_screen.gd" id="1_leieg"]
+
+[node name="EndSceen" type="Control" unique_id=239876694]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.0017222151
+script = ExtResource("1_leieg")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=257544674]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.3019608, 0.16862746, 0.19607843, 1)
+
+[node name="Notice" type="RichTextLabel" parent="." unique_id=1975814276]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -172.12535
+offset_top = -50.461365
+offset_right = 172.12535
+offset_bottom = 50.461365
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 55
+bbcode_enabled = true
+text = "[wave]W I N"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=184654907]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -110.854004
+offset_top = -198.98001
+offset_right = 110.854004
+offset_bottom = -126.44043
+grow_horizontal = 2
+grow_vertical = 0
+text = "New Game Plus"
