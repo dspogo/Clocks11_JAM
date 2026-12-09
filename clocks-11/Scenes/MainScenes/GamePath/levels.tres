@@ -67,7 +67,12 @@ type = 2
 what = ExtResource("8_rh7xd")
 metadata/_custom_type_script = "uid://dylpm1s0gvren"
 
+[sub_resource type="Resource" id="Resource_njpm4"]
+script = ExtResource("1_7dms0")
+type = 1
+metadata/_custom_type_script = "uid://dylpm1s0gvren"
+
 [resource]
 script = ExtResource("2_7dms0")
-path = Array[ExtResource("1_7dms0")]([SubResource("Resource_f7340"), SubResource("Resource_1cemh"), SubResource("Resource_v17xi"), SubResource("Resource_n0exb"), SubResource("Resource_7nlyv"), SubResource("Resource_syl2f"), SubResource("Resource_btrtp"), SubResource("Resource_bb6l3"), SubResource("Resource_iwi13"), SubResource("Resource_gm6ua"), SubResource("Resource_fiv8f")])
+path = Array[ExtResource("1_7dms0")]([SubResource("Resource_f7340"), SubResource("Resource_1cemh"), SubResource("Resource_v17xi"), SubResource("Resource_n0exb"), SubResource("Resource_7nlyv"), SubResource("Resource_syl2f"), SubResource("Resource_btrtp"), SubResource("Resource_bb6l3"), SubResource("Resource_iwi13"), SubResource("Resource_gm6ua"), SubResource("Resource_fiv8f"), SubResource("Resource_njpm4")])
 metadata/_custom_type_script = "uid://e8xxvjfyxwxx"

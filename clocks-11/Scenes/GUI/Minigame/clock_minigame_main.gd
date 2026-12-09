@@ -1,5 +1,6 @@
 class_name ClockMinigame extends Node2D
 
+signal new_score
 signal win
 signal lose
 
@@ -12,8 +13,13 @@ signal lose
 @export var mod: ClockMinigameMod
 
 var last_time: int
+var old_score: int
 
 var hour_pointer_tween: Tween
+
+func change_clock(clock: Clock) -> void:
+	if clock.clock_sprite:
+		clock_outer.texture = clock.clock_sprite
 
 func start(player: Player, clock: Clock) -> void:
 	if not mod or not ui:
@@ -23,10 +29,10 @@ func start(player: Player, clock: Clock) -> void:
 	if hour_pointer_tween:
 		hour_pointer_tween.kill()
 	
-	if clock.clock_sprite:
-		clock_outer.texture = clock.clock_sprite
+	change_clock(clock)
 	
 	last_time = 0
+	old_score = -1
 	hour_pointer.rotation = 0.0
 	animate_clock(player.start_health)
 	center_clock()
@@ -56,6 +62,10 @@ func _process(delta: float) -> void:
 	elif game_state == mod.State.LOSE:
 		lose.emit()
 		return
+	
+	if old_score != mod.score:
+		old_score = mod.score
+		new_score.emit(old_score)
 	
 	var hour = floor(mod.health)
 	

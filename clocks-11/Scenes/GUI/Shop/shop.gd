@@ -9,9 +9,9 @@ const REROLL_COST = 2.0
 @onready var description: Label = $CanvasLayer/Upgrade/UpgradeDescription
 @onready var upgrade_name: RichTextLabel = $CanvasLayer/Upgrade/UpgradeName
 @onready var icon: TextureRect = $CanvasLayer/Upgrade/UpgradeIcon
-@onready var buy_button: Button = $CanvasLayer/Upgrade/VBoxContainer/Buy
-@onready var reroll_button: Button = $CanvasLayer/Upgrade/VBoxContainer/Reroll
-@onready var leave_button: Button = $CanvasLayer/Upgrade/VBoxContainer/Leave
+@onready var buy_button: BetterButton = $CanvasLayer/Upgrade/VBoxContainer/Buy
+@onready var reroll_button: BetterButton = $CanvasLayer/Upgrade/VBoxContainer/Reroll
+@onready var leave_button: BetterButton = $CanvasLayer/Upgrade/VBoxContainer/Leave
 @onready var fade_rect: ColorRect = $CanvasLayer/Extra/Fade
 
 @export var upgrade: PlayerUpgrade = null:
@@ -30,9 +30,9 @@ func change_upgrade(upgrd: PlayerUpgrade) -> void:
 	icon.texture = upgrd.icon
 
 func _ready() -> void:
-	buy_button.pressed.connect(on_buy)
-	reroll_button.pressed.connect(reroll)
-	leave_button.pressed.connect(on_leave)
+	buy_button.click.connect(on_buy)
+	reroll_button.click.connect(reroll)
+	leave_button.click.connect(on_leave)
 
 func appear() -> void:
 	if fade_tween and fade_tween.is_running():

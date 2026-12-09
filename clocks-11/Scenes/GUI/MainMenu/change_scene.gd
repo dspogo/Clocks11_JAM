@@ -2,6 +2,8 @@ class_name ChangeSceneButton extends Button
 
 const MIN_LOAD_TIME = 1.61
 
+@onready var button: BetterButton = $BetterButton
+
 @export_file("*.tscn") var game_scene: String
 @export var progress_label: Label
 
@@ -12,9 +14,13 @@ var loading_time: float = 0.0
 func _ready() -> void:
 	set_process(false)
 	progress_label.hide()
+	
+	button.click.connect(on_pressed)
 
 
-func _pressed() -> void:
+func on_pressed() -> void:
+	await owner.show_story()
+	
 	var error: Error = ResourceLoader.load_threaded_request(game_scene)
 	if error != OK:
 		printerr("Failure")

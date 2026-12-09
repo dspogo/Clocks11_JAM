@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("2_4i0v1")
 clock_sprite = ExtResource("1_kljvk")
-defences_width = 6.0
+defences_width = 5.5
+defences_shrink_rate = 0.5
 defences = Array[int]([1, 3])
 metadata/_custom_type_script = "uid://c3qjpt2scir77"

@@ -1,12 +1,24 @@
 class_name Menu extends Control
 
+signal rand_click
+
 @onready var fade_rect: ColorRect = $Fade
+@onready var story_tex: TextureRect = $Story
+@onready var story_helper: RichTextLabel = $StoryIndication
 
 signal menu_hidden
 signal menu_opened
 signal menu_closed
 
 var fade_tween: Tween
+
+var story_tween: Tween
+var current_story_pos: float = 0.0
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("action"):
+		rand_click.emit()
+
 
 func close_menu() -> void:
 	if fade_tween:
@@ -30,3 +42,34 @@ func hide_menu() -> void:
 func open_menu() -> void:
 	visible = true
 	menu_opened.emit()
+
+func slide_story(target: float) -> void:
+	if story_tween and story_tween.is_running():
+		story_tween.kill()
+		story_tex.position.x = current_story_pos
+	
+	current_story_pos = target
+	story_tween = create_tween()
+	story_tween.tween_property(story_tex, "position:x", target, 0.79).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+
+func show_story() -> void:
+	story_helper.visible = true
+	story_tex.position.x = 0
+	current_story_pos = 0.0
+	story_tex.visible = true
+	
+	await rand_click
+	slide_story(-1152)
+	
+	await rand_click
+	slide_story(-2304)
+	
+	await rand_click
+	
+	if story_tween.is_running():
+		story_tween.kill()
+		story_tex.position.x = current_story_pos
+	
+	story_helper.visible = false
+	
+	return

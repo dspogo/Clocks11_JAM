@@ -4,7 +4,7 @@ const DEFAULT_WIDTH = 1.0
 const DEFAULT_SPEED = 30.0
 const DEFAULT_MISS_COOLDOWN = .3
 const DEFAULT_ATTACK_SPAWN = 2.89
-const DEFAULT_START_HEALTH = 5.0
+const DEFAULT_START_HEALTH = 3.0
 const STARTING_MONEY = 0.0
 
 @export var available_upgrades: PlayerUpgrades

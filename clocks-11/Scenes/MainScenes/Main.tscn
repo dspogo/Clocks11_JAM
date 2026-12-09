@@ -2,12 +2,16 @@
 
 [ext_resource type="Script" uid="uid://bh1q4qfripd3x" path="res://Scenes/MainScenes/main.gd" id="1_e6bh8"]
 [ext_resource type="Resource" uid="uid://y2hqg258gskv" path="res://Scenes/MainScenes/GamePath/levels.tres" id="2_v17xi"]
+[ext_resource type="Texture2D" uid="uid://c562towyolsrw" path="res://Assets/Wall.png" id="3_syl2f"]
 [ext_resource type="Script" uid="uid://cksc8ko8uemyv" path="res://Scenes/MainScenes/fps.gd" id="4_1cemh"]
 [ext_resource type="PackedScene" uid="uid://bp3u1aka8b3c" path="res://Scenes/GUI/Shop/Shop.tscn" id="4_7nlyv"]
+[ext_resource type="Texture2D" uid="uid://ragan2c6fqch" path="res://Assets/Table.png" id="4_iwi13"]
 [ext_resource type="Script" uid="uid://358slcqi1fae" path="res://Utils/Entities/Player/player.gd" id="5_1cemh"]
 [ext_resource type="PackedScene" uid="uid://dv6xbkexec3pw" path="res://Scenes/GUI/EndScreen.tscn" id="5_v17xi"]
 [ext_resource type="PackedScene" uid="uid://dglib8yvh47ql" path="res://Scenes/GUI/Minigame/Minigame.tscn" id="6_n0exb"]
 [ext_resource type="Resource" uid="uid://rldbn82tkgmt" path="res://Utils/Entities/Player/AvaliableUpgrades.tres" id="7_n0exb"]
+[ext_resource type="FontFile" uid="uid://bfxhp6pff16kr" path="res://Assets/Fonts/Roundberly.ttf" id="8_btrtp"]
+[ext_resource type="Script" uid="uid://x2m6rm2h2afy" path="res://Scenes/MainScenes/score.gd" id="9_bb6l3"]
 
 [node name="Main" type="Node2D" unique_id=700935859 node_paths=PackedStringArray("player", "clock_minigame", "shop")]
 script = ExtResource("1_e6bh8")
@@ -16,9 +20,23 @@ clock_minigame = NodePath("Minigame")
 game_path = ExtResource("2_v17xi")
 shop = NodePath("Shop")
 
+[node name="Background" type="Node2D" parent="." unique_id=1107617640]
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=2100003994]
+modulate = Color(0.8, 0.8, 0.8, 1)
+position = Vector2(576, 323.5)
+scale = Vector2(3.6, 3.6)
+texture = ExtResource("3_syl2f")
+
+[node name="Table" type="Sprite2D" parent="Background" unique_id=2123586116]
+position = Vector2(576, 649)
+scale = Vector2(3.6, 3.6)
+texture = ExtResource("4_iwi13")
+
 [node name="Minigame" parent="." unique_id=46214155 instance=ExtResource("6_n0exb")]
 
 [node name="Shop" parent="." unique_id=6119290 instance=ExtResource("4_7nlyv")]
+visible = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=34872487]
 
@@ -31,20 +49,27 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Indication" type="Label" parent="CanvasLayer/MainUI" unique_id=206210845]
+[node name="Indication" type="RichTextLabel" parent="CanvasLayer/MainUI" unique_id=1263098214]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -48.0
-offset_top = -11.5
-offset_right = 48.0
-offset_bottom = 11.5
+offset_left = -256.5
+offset_top = -44.625
+offset_right = 256.5
+offset_bottom = 44.625
 grow_horizontal = 2
 grow_vertical = 2
-text = "START -"
+mouse_filter = 2
+theme_override_constants/outline_size = 8
+theme_override_fonts/normal_font = ExtResource("8_btrtp")
+theme_override_font_sizes/normal_font_size = 47
+bbcode_enabled = true
+text = "START[img=58]res://Assets/Mousee.png[/img]"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="FPS" type="Label" parent="CanvasLayer/MainUI" unique_id=596032287]
 layout_mode = 1
@@ -60,6 +85,59 @@ layout_mode = 1
 [node name="LoseScreen" parent="CanvasLayer/MainUI" unique_id=1244136651 instance=ExtResource("5_v17xi")]
 visible = false
 layout_mode = 1
+
+[node name="Stats" type="Control" parent="CanvasLayer/MainUI" unique_id=449709416]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -295.0
+offset_bottom = 131.0
+grow_horizontal = 0
+
+[node name="Score" type="RichTextLabel" parent="CanvasLayer/MainUI/Stats" unique_id=839163502]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -7.0
+offset_bottom = -38.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_colors/font_outline_color = Color(0.018072795, 0.010679151, 0.0016132789, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/normal_font = ExtResource("8_btrtp")
+theme_override_font_sizes/normal_font_size = 61
+bbcode_enabled = true
+text = "12937"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("9_bb6l3")
+
+[node name="Cash" type="RichTextLabel" parent="CanvasLayer/MainUI/Stats" unique_id=1900483663]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 70.0
+offset_top = 84.0
+offset_bottom = 19.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.8156863, 0.85490197, 0.5686275, 1)
+theme_override_colors/font_outline_color = Color(0.018072795, 0.010679151, 0.0016132789, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/normal_font = ExtResource("8_btrtp")
+theme_override_font_sizes/normal_font_size = 46
+bbcode_enabled = true
+text = "15 $"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("9_bb6l3")
+symbol = " $"
 
 [node name="Extra" type="Control" parent="CanvasLayer" unique_id=1488954607]
 layout_mode = 3

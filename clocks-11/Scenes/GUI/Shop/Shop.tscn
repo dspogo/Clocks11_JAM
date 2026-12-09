@@ -1,7 +1,26 @@
 [gd_scene format=3 uid="uid://bp3u1aka8b3c"]
 
 [ext_resource type="Script" uid="uid://cqdilkkx5rbxb" path="res://Scenes/GUI/Shop/shop.gd" id="1_ehvrt"]
-[ext_resource type="Texture2D" uid="uid://bni0x72mogbl7" path="res://icon.svg" id="1_m671v"]
+[ext_resource type="FontFile" uid="uid://dmugi6k46timb" path="res://Assets/Fonts/UFO50Tall.ttf" id="2_r0504"]
+[ext_resource type="Texture2D" uid="uid://cm6fwowwrcoja" path="res://Assets/Sprite-0003.png" id="3_0d586"]
+[ext_resource type="PackedScene" uid="uid://do6wjmeskudli" path="res://Scenes/GUI/MainMenu/BetterButton.tscn" id="3_blcw4"]
+[ext_resource type="FontFile" uid="uid://bfxhp6pff16kr" path="res://Assets/Fonts/Roundberly.ttf" id="3_kktns"]
+[ext_resource type="Texture2D" uid="uid://c48mm7jp747cf" path="res://Assets/Upgrades/Upgrade.png" id="5_r0504"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4wy0j"]
+texture = ExtResource("3_0d586")
+modulate_color = Color(0.22352941, 0.2901961, 0.3137255, 0.7137255)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fovie"]
+texture = ExtResource("3_0d586")
+modulate_color = Color(0.22352941, 0.2901961, 0.3137255, 0.7137255)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5176s"]
+bg_color = Color(0.55455405, 0.554554, 0.5545539, 0.2509804)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="Shop" type="Node2D" unique_id=6119290]
 script = ExtResource("1_ehvrt")
@@ -23,10 +42,14 @@ mouse_filter = 2
 custom_maximum_size = Vector2(270, -1)
 layout_mode = 0
 offset_left = 205.0
-offset_top = 187.0
+offset_top = 174.0
 offset_right = 475.0
-offset_bottom = 353.0
+offset_bottom = 421.0
+theme_override_fonts/font = ExtResource("2_r0504")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_4wy0j")
 text = "Description: asdoiajspodoaksakdas jkhdashk aoija osdjoi jaosoi djoiasjiod ioasidj iodia iodoiasdjoi"
+horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
@@ -37,17 +60,21 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -84.5
-offset_top = -137.0
-offset_right = 84.5
-offset_bottom = -90.0
+offset_left = -84.0
+offset_top = -204.0
+offset_right = 85.0
+offset_bottom = -62.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("3_kktns")
+theme_override_font_sizes/normal_font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxTexture_fovie")
 bbcode_enabled = true
 text = "[wave] UPGRADE"
 fit_content = true
 scroll_active = false
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="UpgradeIcon" type="TextureRect" parent="CanvasLayer/Upgrade" unique_id=647105421]
 layout_mode = 1
@@ -62,7 +89,7 @@ offset_right = 100.0
 offset_bottom = 82.5
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_m671v")
+texture = ExtResource("5_r0504")
 stretch_mode = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Upgrade" unique_id=1475462241]
@@ -81,20 +108,35 @@ grow_vertical = 2
 theme_override_constants/separation = 22
 alignment = 1
 
-[node name="Buy" type="Button" parent="CanvasLayer/Upgrade/VBoxContainer" unique_id=4366470]
-custom_minimum_size = Vector2(100, 50)
+[node name="Buy" parent="CanvasLayer/Upgrade/VBoxContainer" unique_id=1268629841 instance=ExtResource("3_blcw4")]
+modulate = Color(0.65882355, 0.7921569, 0.34509805, 1)
 layout_mode = 2
-text = "BUY"
+theme_override_font_sizes/normal_font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxFlat_5176s")
+text = "Buy"
+horizontal_alignment = 1
+color_to = Color(0.45882353, 0.654902, 0.2627451, 1)
+color = Color(0.65882355, 0.7921569, 0.34509805, 1)
 
-[node name="Reroll" type="Button" parent="CanvasLayer/Upgrade/VBoxContainer" unique_id=1475632666]
-custom_minimum_size = Vector2(0, 50)
+[node name="Reroll" parent="CanvasLayer/Upgrade/VBoxContainer" unique_id=1613478670 instance=ExtResource("3_blcw4")]
+modulate = Color(0.9098039, 0.75686276, 0.4392157, 1)
 layout_mode = 2
-text = "Re-Roll"
+theme_override_font_sizes/normal_font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxFlat_5176s")
+text = "Re-roll"
+horizontal_alignment = 1
+color_to = Color(0.87058824, 0.61960787, 0.25490198, 1)
+color = Color(0.9098039, 0.75686276, 0.4392157, 1)
 
-[node name="Leave" type="Button" parent="CanvasLayer/Upgrade/VBoxContainer" unique_id=1208059857]
-custom_minimum_size = Vector2(0, 50)
+[node name="Leave" parent="CanvasLayer/Upgrade/VBoxContainer" unique_id=500594354 instance=ExtResource("3_blcw4")]
+modulate = Color(0.8117647, 0.34117648, 0.23529412, 1)
 layout_mode = 2
-text = "Leave"
+theme_override_font_sizes/normal_font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxFlat_5176s")
+text = "Continue"
+horizontal_alignment = 1
+color_to = Color(0.64705884, 0.1882353, 0.1882353, 1)
+color = Color(0.8117647, 0.34117648, 0.23529412, 1)
 
 [node name="Extra" type="Control" parent="CanvasLayer" unique_id=611964377]
 layout_mode = 3

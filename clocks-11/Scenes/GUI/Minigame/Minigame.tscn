@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bxuq6plbbsxu4" path="res://Scenes/GUI/Minigame/clock_minigame_main.gd" id="1_m47xy"]
 [ext_resource type="Script" uid="uid://b4rlioowisjmt" path="res://Scenes/GUI/Minigame/clock_minigame_ui.gd" id="2_naux1"]
 [ext_resource type="Script" uid="uid://baup5q4x67wdq" path="res://Utils/Minigame/clock_minigame_mod.gd" id="2_v1npe"]
-[ext_resource type="Texture2D" uid="uid://dicdh1gvs8r66" path="res://Assets/Clock/ClockOuter/UniversalClock.png" id="3_6jjg7"]
+[ext_resource type="Texture2D" uid="uid://vf8v4d6u5tfq" path="res://Assets/Clock/ClockOuter/Clock2.png" id="3_6jjg7"]
 [ext_resource type="Texture2D" uid="uid://546klh3rgwry" path="res://Assets/Clock/ClockBg.png" id="4_4rr4x"]
 [ext_resource type="Texture2D" uid="uid://dufhu7hr3uw8o" path="res://Assets/Clock/MinutePointer.png" id="4_figv6"]
 [ext_resource type="Texture2D" uid="uid://b44ewpsg2qghs" path="res://Assets/Clock/HourPointer.png" id="5_figv6"]
@@ -24,23 +24,23 @@ metadata/_custom_type_script = "uid://baup5q4x67wdq"
 modulate = Color(0.9192522, 0.9192523, 0.9192521, 1)
 
 [node name="ClockOuter" type="Sprite2D" parent="Clock/ClockBg" unique_id=2034956145]
-scale = Vector2(3.2, 3.2)
+scale = Vector2(3.6, 3.6)
 texture = ExtResource("3_6jjg7")
 
 [node name="ClockBg" type="Sprite2D" parent="Clock/ClockBg" unique_id=187024102]
-scale = Vector2(3.2, 3.2)
+scale = Vector2(3.6, 3.6)
 texture = ExtResource("4_4rr4x")
 
 [node name="MinutePointer" type="Sprite2D" parent="Clock" unique_id=447396029]
-scale = Vector2(3.2, 3.2)
+scale = Vector2(3.6, 3.6)
 texture = ExtResource("4_figv6")
 
 [node name="HourPointer" type="Sprite2D" parent="Clock" unique_id=954020418]
-scale = Vector2(3.2, 3.2)
+scale = Vector2(3.6, 3.6)
 texture = ExtResource("5_figv6")
 
 [node name="ClockCenter" type="Sprite2D" parent="Clock" unique_id=31699716]
-scale = Vector2(3.2, 3.2)
+scale = Vector2(3.6, 3.6)
 texture = ExtResource("5_xsvnd")
 
 [node name="SpinMinigameUI" type="Node2D" parent="." unique_id=1043708171]

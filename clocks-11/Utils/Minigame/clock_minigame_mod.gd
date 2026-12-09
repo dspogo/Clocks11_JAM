@@ -32,6 +32,8 @@ static func new_bar(bar_type: BarType, bar_strength: int = 1, is_static: bool = 
 
 enum State {PROGRESS, LOSE, WIN, NULL}
 
+
+var score: int
 ## Defines each bar
 var bars: Array[Bar]
 var player_bar: Bar
@@ -45,14 +47,15 @@ var stop_time: float = 0.0
 var process_game_ready: bool = false
 
 func reset() -> void:
+	score = 0
 	bars.clear()
 	player_bar = null
 	clock = null
 	defence_spawn_time = DEFAULT_DEFENCE_SPAWN
 	player = null
-	attack_spawn_time = player.DEFAULT_ATTACK_SPAWN
-	health = player.DEFAULT_START_HEALTH
-	speed = player.DEFAULT_SPEED
+	attack_spawn_time = Player.DEFAULT_ATTACK_SPAWN
+	health = Player.DEFAULT_START_HEALTH
+	speed = Player.DEFAULT_SPEED
 	stop_time = 0.0
 	process_game_ready = false
 
@@ -120,6 +123,7 @@ func update(delta: float) -> State:
 				bar.width -= clock.defences_shrink_rate * delta
 				
 				if bar.width <= 0.0:
+					
 					bars_to_erase.append(bar)
 			
 			#Removes health if reaches end
@@ -127,6 +131,7 @@ func update(delta: float) -> State:
 				bar.width -= clock.defences_shrink_rate * delta
 				
 				if bar.width <= 0.0:
+					score -= 10
 					health -= 1.0
 					bars_to_erase.append(bar)
 		
@@ -180,22 +185,26 @@ func action() -> void:
 			match bar.type:
 				
 				BarType.HIT_BAR:
+					score += int(100 - bar.time)
 					health += 1.0
 					bars_to_erase.append(bar)
 				
 				BarType.DEFEND_BAR, BarType.DEFEND_HEALTHY_BAR:
+					score += int(30 / bar.time)
 					bar.strength -= 1
 					if bar.strength <= 0:
 						bars_to_erase.append(bar)
 				
 				# Inverts the direction of the player
 				BarType.DEFEND_REVERSE_BAR:
+					score += int(30 / bar.time)
 					bars_to_erase.append(bar)
 					
 					speed = - speed
 				
 				# Teleport to the other half
 				BarType.DEFEND_TELEPORT_BAR:
+					score += int(30 / bar.time)
 					bars_to_erase.append(bar)
 					
 					player_bar.position = fposmod(bar.position + 50.0, 100.0)

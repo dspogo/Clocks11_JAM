@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://do6wjmeskudli"]
+
+[ext_resource type="Script" uid="uid://bbfr47ipo7fui" path="res://Scenes/GUI/MainMenu/better_button.gd" id="1_2k0uv"]
+[ext_resource type="FontFile" uid="uid://bfxhp6pff16kr" path="res://Assets/Fonts/Roundberly.ttf" id="1_3iy30"]
+
+[node name="BetterButton" type="RichTextLabel" unique_id=1268629841]
+offset_right = 108.0
+offset_bottom = 23.0
+mouse_filter = 1
+theme_override_fonts/normal_font = ExtResource("1_3iy30")
+bbcode_enabled = true
+text = "HELLO"
+fit_content = true
+scroll_active = false
+script = ExtResource("1_2k0uv")
+
+[node name="Button" type="Button" parent="." unique_id=506465455]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
