@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Clock" format=3 uid="uid://b1s6qsunkf0a4"]
+
+[ext_resource type="Texture2D" uid="uid://vf8v4d6u5tfq" path="res://Assets/Clock/ClockOuter/Clock2.png" id="1_u2dp7"]
+[ext_resource type="Script" uid="uid://c3qjpt2scir77" path="res://Utils/Entities/Clock/clock.gd" id="2_r7foq"]
+
+[resource]
+script = ExtResource("2_r7foq")
+clock_sprite = ExtResource("1_u2dp7")
+defences_spawn = 3.2
+defences_width = 7.0
+defences = Array[int]([5, 2])
+metadata/_custom_type_script = "uid://c3qjpt2scir77"

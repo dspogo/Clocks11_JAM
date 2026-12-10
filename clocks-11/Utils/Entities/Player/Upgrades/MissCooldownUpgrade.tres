@@ -1,11 +1,13 @@
 [gd_resource type="Resource" script_class="PlayerUpgrade" format=3 uid="uid://bhreh6sy3j1mm"]
 
+[ext_resource type="Texture2D" uid="uid://c48mm7jp747cf" path="res://Assets/Upgrades/Upgrade.png" id="1_lpvs6"]
 [ext_resource type="Script" uid="uid://cx5fvcwcfisds" path="res://Utils/UpgradesPerks/player_upgrade.gd" id="1_lxb7l"]
 
 [resource]
 script = ExtResource("1_lxb7l")
 upgrade_name = "Fast Learner"
 description = "Makes the miss cooldown shorter by 30%"
+icon = ExtResource("1_lpvs6")
 stat = 3
 amount = 0.0
 multiplier = 0.7

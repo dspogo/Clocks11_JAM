@@ -1,12 +1,23 @@
 class_name World extends Node2D
 
+const TABLE_TWEEN_TIME: float = 0.6
+const BAR_TWEEN_TIME: float = 2.0
+
 # UI Paths
 @onready var indicator: RichTextLabel = $CanvasLayer/MainUI/Indication
+@onready var bar_indicator: RichTextLabel = $CanvasLayer/MainUI/BarIndication/BarIndicationTempTemplate
+@onready var bar_nodes: Control = $CanvasLayer/MainUI/BarIndication
 @onready var win_screen: EndScreen = $CanvasLayer/MainUI/WinScreen
 @onready var lose_screen: EndScreen = $CanvasLayer/MainUI/LoseScreen
 @onready var fade_rect: ColorRect = $CanvasLayer/Extra/Fade
 @onready var score_label: ScoreText = $CanvasLayer/MainUI/Stats/Score
 @onready var cash_label: ScoreText = $CanvasLayer/MainUI/Stats/Cash
+@onready var dialogue_tex: TextureRect = $CanvasLayer/MainUI/TextureRect
+
+@onready var bg: Node2D = $Background
+@onready var table: Sprite2D = $Background/Table
+@onready var table_pos1: Marker2D = $Background/TablePos1
+@onready var table_pos2: Marker2D = $Background/TablePos2
 
 @export var player: Player
 @export var clock_minigame: ClockMinigame
@@ -20,12 +31,15 @@ var current_level: int = 0
 var next_clock: Clock
 var score: int = 0
 
+var table_tween: Tween
+
 #func _enter_tree() -> void:
 	#Globals.game = self
 
 func _ready() -> void:
 	Globals.player = player
 	
+	table.position = table_pos1.position
 	fade_rect.visible = true
 	win_screen.visible = false
 	lose_screen.visible = false
@@ -41,6 +55,10 @@ func _ready() -> void:
 		score_label.change_stats(score + val)
 		)
 	
+	clock_minigame.mod.new_bar_notice.connect(func(val, pos):
+		show_bar_notice(val, pos)
+		)
+	
 	shop.left.connect(leave_shop)
 	
 	# New game Plus (All data the same)
@@ -53,7 +71,11 @@ func _ready() -> void:
 
 
 func on_screen_change() -> void:
-	clock_minigame.center_clock()
+	var center: Vector2 = get_viewport().get_visible_rect().size / 2
+	clock_minigame.center_clock(center)
+	
+	bg.position.x = center.x
+
 
 func rect_fade(fade_out: bool) -> void:
 	var target
@@ -76,6 +98,15 @@ func rect_fade(fade_out: bool) -> void:
 	
 	return
 
+
+func move_table(target: Marker2D) -> void:
+	if table_tween and table_tween.is_running():
+		table_tween.kill()
+	
+	table_tween = create_tween()
+	table_tween.tween_property(table, "position", target.position, TABLE_TWEEN_TIME).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+
+
 # GAME
 ## Decides what to do next
 func proceed_game() -> void:
@@ -94,11 +125,14 @@ func proceed_game() -> void:
 		GamePathLevel.LevelType.CLOCK, GamePathLevel.LevelType.BOSS:
 			# Sets the next clock, waiting for an action to start it
 			next_clock = level.what
+			clock_minigame.change_clock(next_clock)
 			
 			indicator.visible = true
 		
 		GamePathLevel.LevelType.UPGRADE:
 			state = GameState.SHOPPING
+			
+			clock_minigame.change_clock(game_path.path[current_level + 1].what)
 			
 			enter_shop()
 
@@ -118,6 +152,25 @@ func action() -> void:
 		GameState.PLAYING:
 			clock_minigame.on_action()
 
+func show_bar_notice(bar_name: String, pos: float) -> void:
+	var bar_label: RichTextLabel = bar_indicator.duplicate()
+	bar_label.text = bar_name
+	bar_label.visible = true
+	
+	var angle: float = pos / 100 * TAU
+	var radius: float = clock_minigame.ui.radius + 50
+	var true_pos: Vector2 = clock_minigame.ui.draw_center + Vector2.from_angle(angle) * radius
+	
+	bar_nodes.add_child(bar_label)
+	bar_label.position = true_pos - bar_label.size / 2.0
+	
+	var bar_tween: Tween = create_tween()
+	bar_tween.tween_property(bar_label, "modulate:a", 0.0, BAR_TWEEN_TIME)
+	
+	await bar_tween.finished
+	
+	bar_label.queue_free()
+
 func start_minigame(clock: Clock) -> void:
 	state = GameState.PLAYING
 	indicator.visible = false
@@ -131,12 +184,15 @@ func on_win() -> void:
 	
 	#Add money
 	var money_to_add: float = 11.0 - (minf(player.start_health, next_clock.forced_starting_health) if next_clock.forced_starting_health > 0 else player.start_health)
+	money_to_add += player.win_money
 	
 	player.money += money_to_add
 	cash_label.change_stats(round(player.money))
+	
 	# Proceed to next level
 	current_level += 1
 	proceed_game()
+	dialogue_tex.do_dialogue(Globals.DIALOGUE.pick_random())
 
 func on_loss() -> void:
 	clock_minigame.end()
@@ -148,14 +204,18 @@ func on_loss() -> void:
 func enter_shop()-> void:
 	await rect_fade(false)
 	
+	clock_minigame.visible = false
 	shop.upgrade = player.available_upgrades.upgrades.pick_random()
 	shop.available_upgrades = player.available_upgrades.upgrades.duplicate()
 	shop.appear()
+	move_table(table_pos2)
 
 func leave_shop() -> void:
 	fade_rect.visible = true
 	fade_rect.modulate.a = 1.0
 	shop.disappear()
+	clock_minigame.visible = true
+	move_table(table_pos1)
 	
 	await rect_fade(true)
 	

@@ -12,6 +12,9 @@
 [ext_resource type="Resource" uid="uid://rldbn82tkgmt" path="res://Utils/Entities/Player/AvaliableUpgrades.tres" id="7_n0exb"]
 [ext_resource type="FontFile" uid="uid://bfxhp6pff16kr" path="res://Assets/Fonts/Roundberly.ttf" id="8_btrtp"]
 [ext_resource type="Script" uid="uid://x2m6rm2h2afy" path="res://Scenes/MainScenes/score.gd" id="9_bb6l3"]
+[ext_resource type="Texture2D" uid="uid://b2i2qjo53wpeo" path="res://Assets/Bubble.png" id="11_fiv8f"]
+[ext_resource type="Script" uid="uid://bhurliwfxe8is" path="res://Scenes/MainScenes/dialogue.gd" id="12_qxquo"]
+[ext_resource type="FontFile" uid="uid://dmugi6k46timb" path="res://Assets/Fonts/UFO50Tall.ttf" id="12_sihgp"]
 
 [node name="Main" type="Node2D" unique_id=700935859 node_paths=PackedStringArray("player", "clock_minigame", "shop")]
 script = ExtResource("1_e6bh8")
@@ -21,17 +24,24 @@ game_path = ExtResource("2_v17xi")
 shop = NodePath("Shop")
 
 [node name="Background" type="Node2D" parent="." unique_id=1107617640]
+position = Vector2(574, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=2100003994]
 modulate = Color(0.8, 0.8, 0.8, 1)
-position = Vector2(576, 323.5)
+position = Vector2(0, 323.5)
 scale = Vector2(3.6, 3.6)
 texture = ExtResource("3_syl2f")
 
 [node name="Table" type="Sprite2D" parent="Background" unique_id=2123586116]
-position = Vector2(576, 649)
+position = Vector2(0, 649)
 scale = Vector2(3.6, 3.6)
 texture = ExtResource("4_iwi13")
+
+[node name="TablePos1" type="Marker2D" parent="Background" unique_id=1772671064]
+position = Vector2(0, 649)
+
+[node name="TablePos2" type="Marker2D" parent="Background" unique_id=549700574]
+position = Vector2(0, 500)
 
 [node name="Minigame" parent="." unique_id=46214155 instance=ExtResource("6_n0exb")]
 
@@ -63,11 +73,49 @@ offset_bottom = 44.625
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 5
 theme_override_constants/outline_size = 8
 theme_override_fonts/normal_font = ExtResource("8_btrtp")
 theme_override_font_sizes/normal_font_size = 47
 bbcode_enabled = true
 text = "START[img=58]res://Assets/Mousee.png[/img]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BarIndication" type="Control" parent="CanvasLayer/MainUI" unique_id=1886773854]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BarIndicationTempTemplate" type="RichTextLabel" parent="CanvasLayer/MainUI/BarIndication" unique_id=1467522811]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -134.75
+offset_top = -28.8125
+offset_right = 134.75
+offset_bottom = 28.8125
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 8
+theme_override_fonts/normal_font = ExtResource("8_btrtp")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "1x Speedy"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -106,6 +154,9 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/default_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
 theme_override_colors/font_outline_color = Color(0.018072795, 0.010679151, 0.0016132789, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 5
 theme_override_constants/outline_size = 5
 theme_override_fonts/normal_font = ExtResource("8_btrtp")
 theme_override_font_sizes/normal_font_size = 61
@@ -128,6 +179,9 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/default_color = Color(0.8156863, 0.85490197, 0.5686275, 1)
 theme_override_colors/font_outline_color = Color(0.018072795, 0.010679151, 0.0016132789, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 5
 theme_override_constants/outline_size = 5
 theme_override_fonts/normal_font = ExtResource("8_btrtp")
 theme_override_font_sizes/normal_font_size = 46
@@ -139,7 +193,42 @@ vertical_alignment = 1
 script = ExtResource("9_bb6l3")
 symbol = " $"
 
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/MainUI" unique_id=1899755150]
+visible = false
+layout_mode = 0
+offset_left = -3.0
+offset_top = 25.0
+offset_right = 273.0
+offset_bottom = 283.0
+texture = ExtResource("11_fiv8f")
+stretch_mode = 5
+script = ExtResource("12_qxquo")
+
+[node name="Label" type="Label" parent="CanvasLayer/MainUI/TextureRect" unique_id=47437531]
+custom_minimum_size = Vector2(166, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.0
+offset_top = -69.0
+offset_right = 78.0
+offset_bottom = 6.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("12_sihgp")
+theme_override_font_sizes/font_size = 24
+text = "What's this?
+Gotta be carefull"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
 [node name="Extra" type="Control" parent="CanvasLayer" unique_id=1488954607]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

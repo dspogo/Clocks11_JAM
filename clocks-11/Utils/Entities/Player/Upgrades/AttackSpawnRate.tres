@@ -1,11 +1,13 @@
 [gd_resource type="Resource" script_class="PlayerUpgrade" format=3 uid="uid://b83fdy8xrvqu8"]
 
 [ext_resource type="Script" uid="uid://cx5fvcwcfisds" path="res://Utils/UpgradesPerks/player_upgrade.gd" id="1_fflds"]
+[ext_resource type="Texture2D" uid="uid://c48mm7jp747cf" path="res://Assets/Upgrades/Upgrade.png" id="1_jwn2i"]
 
 [resource]
 script = ExtResource("1_fflds")
 upgrade_name = "Droplet on Eyes"
 description = "Attack bars spawn rate is lowered by 5%"
+icon = ExtResource("1_jwn2i")
 stat = 2
 amount = 0.0
 multiplier = 0.95

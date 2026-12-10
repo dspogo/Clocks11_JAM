@@ -7,6 +7,10 @@
 [ext_resource type="FontFile" uid="uid://bfxhp6pff16kr" path="res://Assets/Fonts/Roundberly.ttf" id="3_kktns"]
 [ext_resource type="Texture2D" uid="uid://c48mm7jp747cf" path="res://Assets/Upgrades/Upgrade.png" id="5_r0504"]
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r0504"]
+texture = ExtResource("3_0d586")
+modulate_color = Color(0.8117647, 0.34117648, 0.23529412, 0.7137255)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4wy0j"]
 texture = ExtResource("3_0d586")
 modulate_color = Color(0.22352941, 0.2901961, 0.3137255, 0.7137255)
@@ -25,26 +29,65 @@ corner_radius_bottom_left = 4
 [node name="Shop" type="Node2D" unique_id=6119290]
 script = ExtResource("1_ehvrt")
 
-[node name="Table" type="Sprite2D" parent="." unique_id=303028269]
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2146726999]
+visible = false
 
 [node name="Upgrade" type="Control" parent="CanvasLayer" unique_id=1317061464]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_bottom = -76.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="Price" type="RichTextLabel" parent="CanvasLayer/Upgrade" unique_id=1279344602]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -252.0
+offset_top = -149.0
+offset_right = -83.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 1
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/normal_font = ExtResource("3_kktns")
+theme_override_font_sizes/normal_font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxTexture_r0504")
+bbcode_enabled = true
+text = "[wave] 22$"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="UpgradeDescription" type="Label" parent="CanvasLayer/Upgrade" unique_id=1621492001]
 custom_maximum_size = Vector2(270, -1)
-layout_mode = 0
-offset_left = 205.0
-offset_top = 174.0
-offset_right = 475.0
-offset_bottom = 421.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -383.0
+offset_top = -145.0
+offset_right = -113.0
+offset_bottom = 102.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/shadow_outline_size = 1
 theme_override_fonts/font = ExtResource("2_r0504")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxTexture_4wy0j")
@@ -66,6 +109,10 @@ offset_right = 85.0
 offset_bottom = -62.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 1
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
 theme_override_fonts/normal_font = ExtResource("3_kktns")
 theme_override_font_sizes/normal_font_size = 21
 theme_override_styles/normal = SubResource("StyleBoxTexture_fovie")
@@ -111,6 +158,9 @@ alignment = 1
 [node name="Buy" parent="CanvasLayer/Upgrade/VBoxContainer" unique_id=1268629841 instance=ExtResource("3_blcw4")]
 modulate = Color(0.65882355, 0.7921569, 0.34509805, 1)
 layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 5
 theme_override_font_sizes/normal_font_size = 33
 theme_override_styles/normal = SubResource("StyleBoxFlat_5176s")
 text = "Buy"
@@ -121,6 +171,9 @@ color = Color(0.65882355, 0.7921569, 0.34509805, 1)
 [node name="Reroll" parent="CanvasLayer/Upgrade/VBoxContainer" unique_id=1613478670 instance=ExtResource("3_blcw4")]
 modulate = Color(0.9098039, 0.75686276, 0.4392157, 1)
 layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 5
 theme_override_font_sizes/normal_font_size = 33
 theme_override_styles/normal = SubResource("StyleBoxFlat_5176s")
 text = "Re-roll"
@@ -131,6 +184,9 @@ color = Color(0.9098039, 0.75686276, 0.4392157, 1)
 [node name="Leave" parent="CanvasLayer/Upgrade/VBoxContainer" unique_id=500594354 instance=ExtResource("3_blcw4")]
 modulate = Color(0.8117647, 0.34117648, 0.23529412, 1)
 layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 5
 theme_override_font_sizes/normal_font_size = 33
 theme_override_styles/normal = SubResource("StyleBoxFlat_5176s")
 text = "Continue"

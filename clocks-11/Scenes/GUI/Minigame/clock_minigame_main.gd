@@ -4,6 +4,8 @@ signal new_score
 signal win
 signal lose
 
+const HIT_COLOR: Color = Color("#a53030")
+
 @onready var clock_outer: Sprite2D = $Clock/ClockBg/ClockOuter
 @onready var clock_node: Node2D = $Clock
 @onready var hour_pointer: Sprite2D = $Clock/HourPointer
@@ -16,6 +18,10 @@ var last_time: int
 var old_score: int
 
 var hour_pointer_tween: Tween
+var hit_tween: Tween
+
+func _ready() -> void:
+	mod.hit.connect(clock_hit)
 
 func change_clock(clock: Clock) -> void:
 	if clock.clock_sprite:
@@ -84,6 +90,15 @@ func on_action() -> void:
 	mod.action()
 	ui.sync_n_redraw(mod)
 
+func clock_hit() -> void:
+	if hit_tween:
+		hit_tween.kill()
+	
+	clock_outer.modulate = HIT_COLOR
+	
+	hit_tween = create_tween()
+	hit_tween.tween_property(clock_outer, "modulate", Color.WHITE, .125).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+
 func animate_clock(time: float = floor(mod.health)) -> void:
 	var target: float = PI / 6 * time - PI / 2
 	var smallest_angle: float = hour_pointer.rotation + angle_difference(hour_pointer.rotation, target)
@@ -94,8 +109,6 @@ func animate_clock(time: float = floor(mod.health)) -> void:
 	hour_pointer_tween = create_tween()
 	hour_pointer_tween.tween_property(hour_pointer, "rotation", smallest_angle, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
-func center_clock() -> void:
-	var center = get_viewport().get_visible_rect().size / 2
-	
+func center_clock(center: Vector2 = get_viewport().get_visible_rect().size / 2) -> void:
 	clock_node.position = center
 	ui.draw_center = center

@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="PlayerUpgrade" format=3 uid="uid://ctuiyma241tcs"]
 
 [ext_resource type="Script" uid="uid://cx5fvcwcfisds" path="res://Utils/UpgradesPerks/player_upgrade.gd" id="1_lxb7l"]
+[ext_resource type="Texture2D" uid="uid://c48mm7jp747cf" path="res://Assets/Upgrades/Upgrade.png" id="1_qftpv"]
 
 [resource]
 script = ExtResource("1_lxb7l")
 upgrade_name = "Gym Workout"
 description = "Enlarges the player's bar by 10 %"
+icon = ExtResource("1_qftpv")
 amount = 0.1
 metadata/_custom_type_script = "uid://cx5fvcwcfisds"

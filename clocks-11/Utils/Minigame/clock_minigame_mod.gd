@@ -1,5 +1,8 @@
 class_name ClockMinigameMod extends Node
 
+signal new_bar_notice
+signal hit
+
 const MAX_HEALTH = 11.0
 const DEFAULT_DEFENCE_SPAWN = 3.0
 ## Small stop after events for smoother gameplay 
@@ -7,7 +10,7 @@ const EVENT_STOP_TIME = 0.05
 
 # Bar variable and class
 #Prob better way. To add new don't forget to add in clock class and drawing part.
-enum BarType {PLAYER_BAR, DEFEND_BAR, DEFEND_REVERSE_BAR, DEFEND_HEALTHY_BAR, DEFEND_TELEPORT_BAR, HIT_BAR}
+enum BarType {PLAYER_BAR, DEFEND_BAR, DEFEND_REVERSE_BAR, DEFEND_HEALTHY_BAR, DEFEND_TELEPORT_BAR, DEFEND_RUNNING_BAR, HIT_BAR}
 
 class Bar:
 	## Bar's current position TODO (might not be necessary)
@@ -67,16 +70,38 @@ func spawn_bar(type: BarType) -> void:
 	if type == BarType.DEFEND_BAR:
 		type = clock.defences.pick_random()
 	
+	var position: float = randf() * 100
+	
 	match type:
-		BarType.HIT_BAR:
-			bar = new_bar(BarType.HIT_BAR)
 		
-		BarType.DEFEND_BAR, BarType.DEFEND_REVERSE_BAR, BarType.DEFEND_TELEPORT_BAR:
-			bar = new_bar(type)
+		BarType.HIT_BAR:
+			bar = new_bar(BarType.HIT_BAR, 1, true, 5, position)
+		
+		BarType.DEFEND_BAR:
+			bar = new_bar(type, 1, true, 5, position)
+			
+			new_bar_notice.emit("Default", position)
+		
+		BarType.DEFEND_REVERSE_BAR:
+			bar = new_bar(type, 1, true, 5, position)
+			
+			new_bar_notice.emit("Inverter", position)
+		
+		BarType.DEFEND_TELEPORT_BAR:
+			bar = new_bar(type, 1, true, 5, position)
+			
+			new_bar_notice.emit("Teleport", position)
 		
 		# Healthy bar has more resistance
 		BarType.DEFEND_HEALTHY_BAR:
-			bar = new_bar(BarType.DEFEND_HEALTHY_BAR, 2)
+			bar = new_bar(type, 2, true, 5, position)
+			
+			new_bar_notice.emit("Healthy", position)
+		
+		BarType.DEFEND_RUNNING_BAR:
+			bar = new_bar(type, 1, false, 5, position)
+			
+			new_bar_notice.emit("Running", position)
 	
 	if bar:
 		bars.append(bar)
@@ -134,6 +159,10 @@ func update(delta: float) -> State:
 					score -= 10
 					health -= 1.0
 					bars_to_erase.append(bar)
+			
+			BarType.DEFEND_RUNNING_BAR:
+				
+				bar.position += speed / 2.2 * delta
 		
 		# Make sure bar is inside the interval.
 		if not bar.is_static:
@@ -185,11 +214,12 @@ func action() -> void:
 			match bar.type:
 				
 				BarType.HIT_BAR:
+					hit.emit()
 					score += int(100 - bar.time)
 					health += 1.0
 					bars_to_erase.append(bar)
 				
-				BarType.DEFEND_BAR, BarType.DEFEND_HEALTHY_BAR:
+				BarType.DEFEND_BAR, BarType.DEFEND_HEALTHY_BAR, BarType.DEFEND_RUNNING_BAR:
 					score += int(30 / bar.time)
 					bar.strength -= 1
 					if bar.strength <= 0:
@@ -214,6 +244,7 @@ func action() -> void:
 	
 	if on_bar:
 		if bars_to_erase.size():
+			
 			for bar: Bar in bars_to_erase:
 				bars.erase(bar)
 		

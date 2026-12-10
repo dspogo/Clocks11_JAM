@@ -8,6 +8,7 @@ const REROLL_COST = 2.0
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
 @onready var description: Label = $CanvasLayer/Upgrade/UpgradeDescription
 @onready var upgrade_name: RichTextLabel = $CanvasLayer/Upgrade/UpgradeName
+@onready var price: RichTextLabel = $CanvasLayer/Upgrade/Price
 @onready var icon: TextureRect = $CanvasLayer/Upgrade/UpgradeIcon
 @onready var buy_button: BetterButton = $CanvasLayer/Upgrade/VBoxContainer/Buy
 @onready var reroll_button: BetterButton = $CanvasLayer/Upgrade/VBoxContainer/Reroll
@@ -28,6 +29,7 @@ func change_upgrade(upgrd: PlayerUpgrade) -> void:
 	description.text = upgrd.description
 	upgrade_name.text = "[wave]" + upgrd.upgrade_name
 	icon.texture = upgrd.icon
+	price.text = str(upgrd.cost) + " $"
 
 func _ready() -> void:
 	buy_button.click.connect(on_buy)

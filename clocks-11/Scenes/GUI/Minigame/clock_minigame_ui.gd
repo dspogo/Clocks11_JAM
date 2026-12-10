@@ -46,7 +46,7 @@ func _draw() -> void:
 					draw_arc(draw_center, radius, start_angle - outline_angle, end_angle + outline_angle, 50, outline_color, hit_size + outline_size, true)
 					draw_arc(draw_center, radius, start_angle, end_angle, 50, hit_color, hit_size)
 				
-				ClockMinigameMod.BarType.DEFEND_BAR, ClockMinigameMod.BarType.DEFEND_REVERSE_BAR, ClockMinigameMod.BarType.DEFEND_HEALTHY_BAR, ClockMinigameMod.BarType.DEFEND_TELEPORT_BAR:
+				ClockMinigameMod.BarType.DEFEND_BAR, ClockMinigameMod.BarType.DEFEND_REVERSE_BAR, ClockMinigameMod.BarType.DEFEND_HEALTHY_BAR, ClockMinigameMod.BarType.DEFEND_TELEPORT_BAR, ClockMinigameMod.BarType.DEFEND_RUNNING_BAR:
 					var true_size: float = bar.strength * hit_size
 					
 					draw_arc(draw_center, radius, start_angle - outline_angle, end_angle + outline_angle, 50, outline_color, true_size + outline_size, true)

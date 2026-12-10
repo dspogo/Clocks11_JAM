@@ -19,5 +19,6 @@ class_name Clock extends Resource
 	ClockMinigameMod.BarType.DEFEND_BAR,
 	ClockMinigameMod.BarType.DEFEND_REVERSE_BAR,
 	ClockMinigameMod.BarType.DEFEND_HEALTHY_BAR,
-	ClockMinigameMod.BarType.DEFEND_TELEPORT_BAR
+	ClockMinigameMod.BarType.DEFEND_TELEPORT_BAR,
+	ClockMinigameMod.BarType.DEFEND_RUNNING_BAR
 	]

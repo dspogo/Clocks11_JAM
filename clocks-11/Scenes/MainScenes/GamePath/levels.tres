@@ -8,6 +8,7 @@
 [ext_resource type="Resource" uid="uid://bhh8waaguddll" path="res://Utils/Entities/Clock/InvertedClock.tres" id="3_pqm6u"]
 [ext_resource type="Resource" uid="uid://bfqsd0vrt86pb" path="res://Utils/Entities/Clock/DefaultClock2.tres" id="5_bxywy"]
 [ext_resource type="Resource" uid="uid://c2w6nryky3o4c" path="res://Utils/Entities/Clock/GhostClock.tres" id="7_su6ip"]
+[ext_resource type="Resource" uid="uid://b1s6qsunkf0a4" path="res://Utils/Entities/Clock/RunningClock.tres" id="8_bxywy"]
 [ext_resource type="Resource" uid="uid://blk2nvr6axgev" path="res://Utils/Entities/Clock/GoldenClock.tres" id="8_rh7xd"]
 
 [sub_resource type="Resource" id="Resource_f7340"]
@@ -53,7 +54,7 @@ metadata/_custom_type_script = "uid://dylpm1s0gvren"
 
 [sub_resource type="Resource" id="Resource_iwi13"]
 script = ExtResource("1_7dms0")
-what = ExtResource("2_dswg8")
+what = ExtResource("8_bxywy")
 metadata/_custom_type_script = "uid://dylpm1s0gvren"
 
 [sub_resource type="Resource" id="Resource_gm6ua"]

@@ -44,7 +44,6 @@ scale = Vector2(3.6, 3.6)
 texture = ExtResource("5_xsvnd")
 
 [node name="SpinMinigameUI" type="Node2D" parent="." unique_id=1043708171]
-visible = false
 script = ExtResource("2_naux1")
 color = Color(0.05882353, 0.02745098, 0, 0.08235294)
 thickness = 3.0

@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://dkf1g8vskyej" path="res://Scenes/GUI/MainMenu/change_scene.gd" id="2_n85i1"]
 [ext_resource type="PackedScene" uid="uid://do6wjmeskudli" path="res://Scenes/GUI/MainMenu/BetterButton.tscn" id="4_k2h3f"]
 [ext_resource type="FontFile" uid="uid://bfxhp6pff16kr" path="res://Assets/Fonts/Roundberly.ttf" id="4_o13ci"]
-[ext_resource type="Texture2D" uid="uid://cv6k8q5tmoq7f" path="res://Assets/Ogasdt.png" id="5_tvuou"]
+[ext_resource type="Texture2D" uid="uid://skqkh14u1itj" path="res://Assets/asdasdasd.png" id="5_njpm4"]
 [ext_resource type="FontFile" uid="uid://dmugi6k46timb" path="res://Assets/Fonts/UFO50Tall.ttf" id="7_njpm4"]
 
 [node name="MainMenu" type="Control" unique_id=1721351112]
@@ -61,7 +61,7 @@ offset_left = 1152.0
 offset_right = 3456.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("5_tvuou")
+texture = ExtResource("5_njpm4")
 
 [node name="StoryIndication" type="RichTextLabel" parent="." unique_id=59179535]
 visible = false

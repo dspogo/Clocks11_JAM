@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PlayerUpgrade" format=3 uid="uid://hmxkr8onxpan"]
+
+[ext_resource type="Texture2D" uid="uid://c48mm7jp747cf" path="res://Assets/Upgrades/Upgrade.png" id="1_ttmha"]
+[ext_resource type="Script" uid="uid://cx5fvcwcfisds" path="res://Utils/UpgradesPerks/player_upgrade.gd" id="2_5ldri"]
+
+[resource]
+script = ExtResource("2_5ldri")
+upgrade_name = "Inflation"
+description = "Receive +1 $ guaranteed per game"
+icon = ExtResource("1_ttmha")
+stat = 5
+metadata/_custom_type_script = "uid://cx5fvcwcfisds"

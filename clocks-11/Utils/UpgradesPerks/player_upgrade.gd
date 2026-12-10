@@ -1,6 +1,6 @@
 class_name PlayerUpgrade extends Resource
 
-enum Stat {BAR_WIDTH, BAR_SPEED, MISS_COOLDOWN, ATTACK_SPAWN, START_HEALTH}
+enum Stat {BAR_WIDTH, BAR_SPEED, MISS_COOLDOWN, ATTACK_SPAWN, START_HEALTH, WIN_CASH}
 
 @export var upgrade_name: String
 @export_multiline var description: String

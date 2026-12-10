@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="PlayerUpgrade" format=3 uid="uid://316xxx03yys"]
 
+[ext_resource type="Texture2D" uid="uid://c48mm7jp747cf" path="res://Assets/Upgrades/Upgrade.png" id="1_2bdbr"]
 [ext_resource type="Script" uid="uid://cx5fvcwcfisds" path="res://Utils/UpgradesPerks/player_upgrade.gd" id="1_r1pcb"]
 
 [resource]
 script = ExtResource("1_r1pcb")
 upgrade_name = "Magic Sandwich"
 description = "You eat a shiny sandwich for a permanent +1 hour starting point."
+icon = ExtResource("1_2bdbr")
 stat = 4
 metadata/_custom_type_script = "uid://cx5fvcwcfisds"

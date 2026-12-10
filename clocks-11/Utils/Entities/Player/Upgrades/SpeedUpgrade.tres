@@ -1,11 +1,13 @@
 [gd_resource type="Resource" script_class="PlayerUpgrade" format=3 uid="uid://dutl3tx4snr85"]
 
 [ext_resource type="Script" uid="uid://cx5fvcwcfisds" path="res://Utils/UpgradesPerks/player_upgrade.gd" id="1_1bibd"]
+[ext_resource type="Texture2D" uid="uid://c48mm7jp747cf" path="res://Assets/Upgrades/Upgrade.png" id="1_kso55"]
 
 [resource]
 script = ExtResource("1_1bibd")
 upgrade_name = "Oil"
 description = "Bar moves 10% faster (May be a nerf)"
+icon = ExtResource("1_kso55")
 stat = 1
 amount = 0.0
 multiplier = 1.1
