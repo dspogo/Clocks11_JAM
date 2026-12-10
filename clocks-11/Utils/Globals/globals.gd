@@ -5,6 +5,8 @@ signal game_loaded
 
 const FADE_TWEEN_TIME = 0.4
 
+const HOVER_SFX_PATH = "res://Assets/SFX/Hover.mp3"
+
 const DIALOGUE: Array[String] = [
 	"This must be a warning.",
 	"What's this?\nGotta be careful!",
@@ -27,3 +29,21 @@ const DIALOGUE: Array[String] = [
 
 var game: World
 var player: Player
+
+
+func _ready() -> void:
+	get_tree().node_added.connect(hover_sfx)
+	
+	hover_sfx(get_tree().root)
+
+
+func hover_sfx(node: Node) -> void:
+	if node is BaseButton:
+		if not node.mouse_entered.is_connected(play_hover):
+			node.mouse_entered.connect(play_hover)
+	
+	for child in node.get_children():
+		hover_sfx(child)
+
+func play_hover() -> void:
+	AudioManager.play(HOVER_SFX_PATH)

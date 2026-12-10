@@ -1,6 +1,6 @@
 extends TextureRect
 
-const DIALOGUE_DURATION: float = 5.0
+const DIALOGUE_DURATION: float = 3.0
 const SLIDE_TIME: float = 0.4
 
 @onready var original_pos: Vector2 = position

@@ -6,6 +6,9 @@ signal lose
 
 const HIT_COLOR: Color = Color("#a53030")
 
+const TICK_SFX_PATH = "res://Assets/SFX/ClockTick.mp3"
+const HIT_SFX_PATH = "res://Assets/SFX/Click2.mp3"
+
 @onready var clock_outer: Sprite2D = $Clock/ClockBg/ClockOuter
 @onready var clock_node: Node2D = $Clock
 @onready var hour_pointer: Sprite2D = $Clock/HourPointer
@@ -14,8 +17,8 @@ const HIT_COLOR: Color = Color("#a53030")
 @export var ui: ClockMinigameUI
 @export var mod: ClockMinigameMod
 
-var last_time: int
 var old_score: int
+var old_time: int
 
 var hour_pointer_tween: Tween
 var hit_tween: Tween
@@ -37,7 +40,6 @@ func start(player: Player, clock: Clock) -> void:
 	
 	change_clock(clock)
 	
-	last_time = 0
 	old_score = -1
 	hour_pointer.rotation = 0.0
 	animate_clock(player.start_health)
@@ -72,14 +74,11 @@ func _process(delta: float) -> void:
 	if old_score != mod.score:
 		old_score = mod.score
 		new_score.emit(old_score)
+		
+		if mod.health == old_time:
+			AudioManager.play(HIT_SFX_PATH)
 	
-	var hour = floor(mod.health)
-	
-	#Animate Clock
-	if last_time != hour:
-		animate_clock(hour)
-	
-	last_time = hour
+	old_time = floor(mod.health)
 	
 	if mod.player_bar:
 		var min_target = PI / 60 * mod.player_bar.time
@@ -91,6 +90,9 @@ func on_action() -> void:
 	ui.sync_n_redraw(mod)
 
 func clock_hit() -> void:
+	AudioManager.play(TICK_SFX_PATH)
+	animate_clock(floor(mod.health))
+	
 	if hit_tween:
 		hit_tween.kill()
 	

@@ -3,6 +3,8 @@ class_name World extends Node2D
 const TABLE_TWEEN_TIME: float = 0.6
 const BAR_TWEEN_TIME: float = 2.0
 
+const CLICK_SFX_PATH = "res://Assets/SFX/Click.mp3"
+
 # UI Paths
 @onready var indicator: RichTextLabel = $CanvasLayer/MainUI/Indication
 @onready var bar_indicator: RichTextLabel = $CanvasLayer/MainUI/BarIndication/BarIndicationTempTemplate
@@ -33,8 +35,9 @@ var score: int = 0
 
 var table_tween: Tween
 
-#func _enter_tree() -> void:
-	#Globals.game = self
+
+func _enter_tree() -> void:
+	Globals.game = self
 
 func _ready() -> void:
 	Globals.player = player
@@ -140,6 +143,8 @@ func proceed_game() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("action"):
 		action()
+		
+		AudioManager.play(CLICK_SFX_PATH)
 
 # Clock Minigame functions
 
@@ -187,7 +192,6 @@ func on_win() -> void:
 	money_to_add += player.win_money
 	
 	player.money += money_to_add
-	cash_label.change_stats(round(player.money))
 	
 	# Proceed to next level
 	current_level += 1

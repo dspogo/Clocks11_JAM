@@ -19,7 +19,10 @@ const MONEY_PER_GAME = 5.0
 @export var start_health: float = DEFAULT_START_HEALTH
 @export var win_money: float = MONEY_PER_GAME
 
-var money: float = STARTING_MONEY
+var money: float = STARTING_MONEY:
+	set(val):
+		money = val
+		Globals.game.cash_label.change_stats(roundi(val))
 
 func reset_stats() -> void:
 	bar_width = DEFAULT_WIDTH

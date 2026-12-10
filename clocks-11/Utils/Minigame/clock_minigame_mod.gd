@@ -214,10 +214,10 @@ func action() -> void:
 			match bar.type:
 				
 				BarType.HIT_BAR:
-					hit.emit()
 					score += int(100 - bar.time)
 					health += 1.0
 					bars_to_erase.append(bar)
+					hit.emit()
 				
 				BarType.DEFEND_BAR, BarType.DEFEND_HEALTHY_BAR, BarType.DEFEND_RUNNING_BAR:
 					score += int(30 / bar.time)

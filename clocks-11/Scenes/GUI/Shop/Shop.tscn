@@ -30,7 +30,6 @@ corner_radius_bottom_left = 4
 script = ExtResource("1_ehvrt")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2146726999]
-visible = false
 
 [node name="Upgrade" type="Control" parent="CanvasLayer" unique_id=1317061464]
 layout_mode = 3
