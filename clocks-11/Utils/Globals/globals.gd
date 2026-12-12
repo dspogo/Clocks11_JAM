@@ -46,4 +46,4 @@ func hover_sfx(node: Node) -> void:
 		hover_sfx(child)
 
 func play_hover() -> void:
-	AudioManager.play(HOVER_SFX_PATH)
+	AudioManager.play(HOVER_SFX_PATH, 1.5, 1.55, -1)

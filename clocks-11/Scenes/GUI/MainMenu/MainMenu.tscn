@@ -3,10 +3,15 @@
 [ext_resource type="Script" uid="uid://bon5dalmrsmdv" path="res://Scenes/GUI/MainMenu/menu.gd" id="1_stcdf"]
 [ext_resource type="Texture2D" uid="uid://dl7xc8dxs2a6a" path="res://Assets/Ohhhhhh.png" id="2_k2h3f"]
 [ext_resource type="Script" uid="uid://dkf1g8vskyej" path="res://Scenes/GUI/MainMenu/change_scene.gd" id="2_n85i1"]
+[ext_resource type="Texture2D" uid="uid://4bxqwsgsf11p" path="res://Assets/Clock/ClockCenter.png" id="3_5valr"]
+[ext_resource type="Texture2D" uid="uid://b44ewpsg2qghs" path="res://Assets/Clock/HourPointer.png" id="3_njens"]
+[ext_resource type="Script" uid="uid://bc70gg50e6ff3" path="res://Scenes/GUI/MainMenu/clock_effect.gd" id="3_th1me"]
 [ext_resource type="PackedScene" uid="uid://do6wjmeskudli" path="res://Scenes/GUI/MainMenu/BetterButton.tscn" id="4_k2h3f"]
 [ext_resource type="FontFile" uid="uid://bfxhp6pff16kr" path="res://Assets/Fonts/Roundberly.ttf" id="4_o13ci"]
-[ext_resource type="Texture2D" uid="uid://skqkh14u1itj" path="res://Assets/asdasdasd.png" id="5_njpm4"]
+[ext_resource type="Texture2D" uid="uid://dufhu7hr3uw8o" path="res://Assets/Clock/MinutePointer.png" id="4_th1me"]
+[ext_resource type="Texture2D" uid="uid://skqkh14u1itj" path="res://Assets/Story.png" id="5_njpm4"]
 [ext_resource type="FontFile" uid="uid://dmugi6k46timb" path="res://Assets/Fonts/UFO50Tall.ttf" id="7_njpm4"]
+[ext_resource type="Script" uid="uid://cksc8ko8uemyv" path="res://Scenes/MainScenes/fps.gd" id="12_uswgy"]
 
 [node name="MainMenu" type="Control" unique_id=1721351112]
 layout_mode = 3
@@ -25,6 +30,53 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_k2h3f")
+
+[node name="Clock" type="Control" parent="TextureRect" unique_id=2112713303]
+layout_mode = 1
+anchor_left = 0.47300002
+anchor_top = 0.5
+anchor_right = 0.47300002
+anchor_bottom = 0.5
+offset_left = -225.526
+offset_top = -220.795
+offset_right = 224.474
+offset_bottom = 229.20477
+script = ExtResource("3_th1me")
+
+[node name="Minutes" type="TextureRect" parent="TextureRect/Clock" unique_id=2009212163]
+modulate = Color(0.2036809, 0.20368093, 0.2036809, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -13.424973
+offset_bottom = 13.424988
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("4_th1me")
+expand_mode = 5
+
+[node name="Hour" type="TextureRect" parent="TextureRect/Clock" unique_id=1006702151]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("3_njens")
+expand_mode = 5
+
+[node name="TextureRect" type="TextureRect" parent="TextureRect/Clock" unique_id=1802381663]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_5valr")
+stretch_mode = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2055285462]
 layout_mode = 0
@@ -57,11 +109,98 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 1152.0
-offset_right = 3456.0
+offset_left = 1748.0
+offset_right = 4052.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("5_njpm4")
+
+[node name="Label" type="Label" parent="Story" unique_id=203613439]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.23400001
+anchor_top = 0.363
+anchor_right = 0.23400001
+anchor_bottom = 0.363
+offset_left = -94.70404
+offset_top = -55.224
+offset_right = 91.29596
+offset_bottom = 54.776
+theme_override_colors/font_color = Color(0.07444572, 0.07444573, 0.07444573, 1)
+theme_override_constants/paragraph_spacing = 7
+theme_override_fonts/font = ExtResource("7_njpm4")
+theme_override_font_sizes/font_size = 39
+text = "What could
+this mean?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Story" unique_id=885542684]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.41300002
+anchor_top = 0.24700001
+anchor_right = 0.41300002
+anchor_bottom = 0.24700001
+offset_left = -94.328
+offset_top = -55.056
+offset_right = 91.672
+offset_bottom = 54.944
+theme_override_colors/font_color = Color(0.07444572, 0.07444573, 0.07444573, 1)
+theme_override_constants/paragraph_spacing = 7
+theme_override_fonts/font = ExtResource("7_njpm4")
+theme_override_font_sizes/font_size = 39
+text = "That's it!
+The time."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="RichTextLabel" parent="Story" unique_id=727856053]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.89800006
+anchor_top = 0.22700001
+anchor_right = 0.89800006
+anchor_bottom = 0.22700001
+offset_left = -91.48828
+offset_top = -55.09601
+offset_right = 94.51172
+offset_bottom = 54.90399
+theme_override_colors/default_color = Color(0.036556315, 0.03655632, 0.03655632, 1)
+theme_override_constants/paragraph_separation = 7
+theme_override_fonts/normal_font = ExtResource("7_njpm4")
+theme_override_font_sizes/normal_font_size = 38
+bbcode_enabled = true
+text = "I must warn
+[shake][color=red]EVERYONE "
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label4" type="RichTextLabel" parent="Story" unique_id=1931968390]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.87100005
+anchor_top = 0.624
+anchor_right = 0.87100005
+anchor_bottom = 0.624
+offset_left = -91.17627
+offset_top = -140.35202
+offset_right = 93.82373
+offset_bottom = 140.64798
+theme_override_colors/default_color = Color(0.036556315, 0.03655632, 0.03655632, 1)
+theme_override_constants/paragraph_separation = 7
+theme_override_fonts/normal_font = ExtResource("7_njpm4")
+theme_override_font_sizes/normal_font_size = 31
+bbcode_enabled = true
+text = "[font_size=30][u]Instructions[/u][/font_size]
+
+[color=red]RED BARS:[/color]
+[font_size=23]- Clock's defences[/font_size]
+
+[color=white]WHITE BARS:[/color] 
+[font_size=24]- Player's attacks[/font_size]"
+fit_content = true
 
 [node name="StoryIndication" type="RichTextLabel" parent="." unique_id=59179535]
 visible = false
@@ -109,3 +248,12 @@ offset_top = -82.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("7_njpm4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FPS" type="Label" parent="." unique_id=1470049939]
+layout_mode = 0
+offset_right = 96.0
+offset_bottom = 23.0
+text = "FPS: "
+script = ExtResource("12_uswgy")

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dskcj8i3ty0lu"]
+
+[ext_resource type="PackedScene" uid="uid://dt8b1kivy7jxd" path="res://Scenes/MainScenes/Main.tscn" id="1_gwu2e"]
+[ext_resource type="PackedScene" uid="uid://clrfvstvomebm" path="res://Scenes/GUI/MainMenu/MainMenu.tscn" id="2_xbxml"]
+
+[node name="Game" type="Node" unique_id=2081508417]
+
+[node name="Main" parent="." unique_id=700935859 instance=ExtResource("1_gwu2e")]
+
+[node name="MainMenu" parent="." unique_id=1721351112 instance=ExtResource("2_xbxml")]

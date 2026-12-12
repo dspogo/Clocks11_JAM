@@ -4,6 +4,7 @@ signal new_score
 signal win
 signal lose
 
+const CLOCK_TWEEN_TIME: float = .78
 const HIT_COLOR: Color = Color("#a53030")
 
 const TICK_SFX_PATH = "res://Assets/SFX/ClockTick.mp3"
@@ -22,13 +23,37 @@ var old_time: int
 
 var hour_pointer_tween: Tween
 var hit_tween: Tween
+var clock_change_tween: Tween
 
 func _ready() -> void:
 	mod.hit.connect(clock_hit)
 
-func change_clock(clock: Clock) -> void:
-	if clock.clock_sprite:
-		clock_outer.texture = clock.clock_sprite
+func change_clock(clock: Clock, animate: bool = false) -> void:
+	
+	if clock_change_tween and clock_change_tween.is_valid():
+		clock_change_tween.kill()
+		center_clock()
+	
+	if not animate or not clock_outer.texture:
+		if clock.clock_sprite:
+			clock_outer.texture = clock.clock_sprite
+		return
+	 
+	
+	var target_y: float  = get_viewport().get_visible_rect().size.y + clock_outer.texture.get_size().y * clock_outer.scale.y / 2
+	clock_change_tween = create_tween()
+	clock_change_tween.tween_property(clock_node, "position:y", target_y, CLOCK_TWEEN_TIME).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+	
+	clock_change_tween.tween_callback(func():
+		if clock.clock_sprite:
+			clock_outer.texture = clock.clock_sprite
+	)
+	
+	clock_change_tween.tween_property(clock_node, "position:y", (get_viewport().get_visible_rect().size / 2).y, CLOCK_TWEEN_TIME).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN_OUT)
+	
+	await clock_change_tween.finished
+	
+	return
 
 func start(player: Player, clock: Clock) -> void:
 	if not mod or not ui:
@@ -41,6 +66,7 @@ func start(player: Player, clock: Clock) -> void:
 	change_clock(clock)
 	
 	old_score = -1
+	old_time = floori(mod.health)
 	hour_pointer.rotation = 0.0
 	animate_clock(player.start_health)
 	center_clock()
@@ -64,7 +90,7 @@ func _process(delta: float) -> void:
 	ui.sync_n_redraw(mod)
 	
 	if game_state == mod.State.WIN:
-		win.emit()
+		win.emit(mod.perfect_game)
 		animate_clock(mod.MAX_HEALTH)
 		return
 	elif game_state == mod.State.LOSE:
@@ -78,7 +104,13 @@ func _process(delta: float) -> void:
 		if mod.health == old_time:
 			AudioManager.play(HIT_SFX_PATH)
 	
-	old_time = floor(mod.health)
+	var hour: int = floori(mod.health)
+	if hour != old_time:
+		if hour < old_time:
+			animate_clock() # health went down
+		old_time = hour
+	
+	old_time = hour
 	
 	if mod.player_bar:
 		var min_target = PI / 60 * mod.player_bar.time

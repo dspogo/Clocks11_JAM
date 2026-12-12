@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://b2i2qjo53wpeo" path="res://Assets/Bubble.png" id="11_fiv8f"]
 [ext_resource type="Script" uid="uid://bhurliwfxe8is" path="res://Scenes/MainScenes/dialogue.gd" id="12_qxquo"]
 [ext_resource type="FontFile" uid="uid://dmugi6k46timb" path="res://Assets/Fonts/UFO50Tall.ttf" id="12_sihgp"]
+[ext_resource type="Script" uid="uid://cdotso8ve2hlo" path="res://Scenes/MainScenes/warning.gd" id="14_qxquo"]
 
 [node name="Main" type="Node2D" unique_id=700935859 node_paths=PackedStringArray("player", "clock_minigame", "shop")]
 script = ExtResource("1_e6bh8")
@@ -28,7 +29,7 @@ position = Vector2(574, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=2100003994]
 modulate = Color(0.8, 0.8, 0.8, 1)
-position = Vector2(0, 323.5)
+position = Vector2(2, 323.5)
 scale = Vector2(3.6, 3.6)
 texture = ExtResource("3_syl2f")
 
@@ -227,6 +228,43 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
+[node name="Warning" type="Control" parent="CanvasLayer/MainUI" unique_id=114060566]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -171.0
+offset_bottom = -58.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("14_qxquo")
+
+[node name="Panel" type="Panel" parent="CanvasLayer/MainUI/Warning" unique_id=408553140]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/MainUI/Warning" unique_id=1879146287]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("8_btrtp")
+theme_override_font_sizes/normal_font_size = 54
+bbcode_enabled = true
+text = "[wave]PERFECT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Extra" type="Control" parent="CanvasLayer" unique_id=1488954607]
 visible = false
 layout_mode = 3
@@ -252,3 +290,15 @@ color = Color(0.07762883, 0.07762881, 0.07762881, 1)
 script = ExtResource("5_1cemh")
 available_upgrades = ExtResource("7_n0exb")
 metadata/_custom_type_script = "uid://358slcqi1fae"
+
+[node name="bg" type="CanvasLayer" parent="." unique_id=1438753667]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="bg" unique_id=630782823]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03529412, 0.039215688, 0.078431375, 1)

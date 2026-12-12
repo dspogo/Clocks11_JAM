@@ -5,6 +5,10 @@ signal left
 
 const REROLL_COST = 2.0
 
+const BUY_SFX_PATH = "res://Assets/SFX/Buy.mp3"
+const ERROR_SFX_PATH = "res://Assets/SFX/No.mp3"
+const CLICK_SFX_PATH = "res://Assets/SFX/Click.mp3"
+
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
 @onready var description: Label = $CanvasLayer/Upgrade/UpgradeDescription
 @onready var upgrade_name: RichTextLabel = $CanvasLayer/Upgrade/UpgradeName
@@ -58,20 +62,25 @@ func disappear() -> void:
 
 func on_buy() -> void:
 	if Globals.player.money < upgrade.cost:
+		AudioManager.play(ERROR_SFX_PATH)
 		print("NOt enough cash")
 		return
 	
+	AudioManager.play(BUY_SFX_PATH)
 	Globals.player.money -= upgrade.cost
 	Globals.player.apply_upgrade(upgrade)
 	
-	reroll()
+	reroll(false)
 
-func reroll() -> void:
-	if Globals.player.money < REROLL_COST:
-		print("NOt enough cash")
-		return
-	
-	Globals.player.money -= REROLL_COST
+func reroll(buy: bool = true) -> void:
+	if buy:
+		if Globals.player.money < REROLL_COST:
+			AudioManager.play(ERROR_SFX_PATH)
+			print("NOt enough cash")
+			return
+		
+		AudioManager.play(BUY_SFX_PATH)
+		Globals.player.money -= REROLL_COST
 	
 	if upgrade and available_upgrades.has(upgrade):
 		available_upgrades.erase(upgrade)
@@ -84,6 +93,8 @@ func reroll() -> void:
 func on_leave() -> void:
 	if fade_tween and fade_tween.is_running():
 		return
+	
+	AudioManager.play(CLICK_SFX_PATH)
 	
 	fade_rect.modulate.a = 0.0
 	fade_rect.visible = true

@@ -37,6 +37,7 @@ enum State {PROGRESS, LOSE, WIN, NULL}
 
 
 var score: int
+var perfect_game: bool = true
 ## Defines each bar
 var bars: Array[Bar]
 var player_bar: Bar
@@ -51,6 +52,7 @@ var process_game_ready: bool = false
 
 func reset() -> void:
 	score = 0
+	perfect_game = true
 	bars.clear()
 	player_bar = null
 	clock = null
@@ -171,6 +173,8 @@ func update(delta: float) -> State:
 	if bars_to_erase.size():
 		for bar: Bar in bars_to_erase:
 			bars.erase(bar)
+		
+		perfect_game = false
 	
 	# Create new bars
 	defence_spawn_time -= delta

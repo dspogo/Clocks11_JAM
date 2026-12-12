@@ -4,8 +4,14 @@ const TABLE_TWEEN_TIME: float = 0.6
 const BAR_TWEEN_TIME: float = 2.0
 
 const CLICK_SFX_PATH = "res://Assets/SFX/Click.mp3"
+const CLOCK_MUSIC_PATH = "res://Assets/Music/13. Magic Temple.mp3"
+const BOOS_MUSIC_PATH = "res://Assets/Music/15. Volcanic Crater.mp3"
+const SHOP_MUSIC_PATH = "res://Assets/Music/10. Dwarven Mine.mp3"
+const MUSIC_VOLUME = -8.0
 
 # UI Paths
+@onready var main_canvas: CanvasLayer = $CanvasLayer
+@onready var warning: Warning = $CanvasLayer/MainUI/Warning
 @onready var indicator: RichTextLabel = $CanvasLayer/MainUI/Indication
 @onready var bar_indicator: RichTextLabel = $CanvasLayer/MainUI/BarIndication/BarIndicationTempTemplate
 @onready var bar_nodes: Control = $CanvasLayer/MainUI/BarIndication
@@ -29,9 +35,12 @@ const CLICK_SFX_PATH = "res://Assets/SFX/Click.mp3"
 enum GameState {WAITING, PLAYING, ENDED, SHOPPING}
 
 var state: GameState = GameState.WAITING
+var music_player: AudioStreamPlayer
+var music_path: String
 var current_level: int = 0
 var next_clock: Clock
 var score: int = 0
+var perfects: int = 0
 
 var table_tween: Tween
 
@@ -40,6 +49,10 @@ func _enter_tree() -> void:
 	Globals.game = self
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_DISABLED
+	visible = false
+	main_canvas.visible = false
+	
 	Globals.player = player
 	
 	table.position = table_pos1.position
@@ -64,11 +77,18 @@ func _ready() -> void:
 	
 	shop.left.connect(leave_shop)
 	
-	# New game Plus (All data the same)
 	win_screen.button_press.connect(new_game.bind(true))
 	lose_screen.button_press.connect(new_game.bind(false))
 	
-	await rect_fade(true) 
+	Globals.game_loaded.connect(start, CONNECT_ONE_SHOT)
+
+
+func start() -> void:
+	process_mode = Node.PROCESS_MODE_INHERIT
+	visible = true
+	main_canvas.visible = true
+	
+	await rect_fade(true)
 	
 	proceed_game()
 
@@ -119,23 +139,37 @@ func proceed_game() -> void:
 		new_game(true)
 		return
 	
-	state = GameState.WAITING
-	
 	var level: GamePathLevel = game_path.path[current_level]
 	
 	match level.type:
 		#Normal Clock Battle
-		GamePathLevel.LevelType.CLOCK, GamePathLevel.LevelType.BOSS:
+		GamePathLevel.LevelType.CLOCK:
 			# Sets the next clock, waiting for an action to start it
 			next_clock = level.what
-			clock_minigame.change_clock(next_clock)
+			
+			play_music(CLOCK_MUSIC_PATH)
+			
+			await change_clock()
 			
 			indicator.visible = true
+			
+			state = GameState.WAITING
+		
+		GamePathLevel.LevelType.BOSS:
+			next_clock = level.what
+			
+			play_music(BOOS_MUSIC_PATH)
+			
+			warning.show_warn("BOSS", Color("#752438"), Warning.Type.SHAKY)
+			
+			await change_clock()
+			
+			indicator.visible = true
+			
+			state = GameState.WAITING
 		
 		GamePathLevel.LevelType.UPGRADE:
 			state = GameState.SHOPPING
-			
-			clock_minigame.change_clock(game_path.path[current_level + 1].what)
 			
 			enter_shop()
 
@@ -156,6 +190,11 @@ func action() -> void:
 		
 		GameState.PLAYING:
 			clock_minigame.on_action()
+
+func change_clock(clock: Clock = next_clock) -> void:
+	await clock_minigame.change_clock(clock, true)
+	
+	
 
 func show_bar_notice(bar_name: String, pos: float) -> void:
 	var bar_label: RichTextLabel = bar_indicator.duplicate()
@@ -182,8 +221,14 @@ func start_minigame(clock: Clock) -> void:
 	
 	clock_minigame.start(player, clock)
 
-func on_win() -> void:
-	score += clock_minigame.mod.score + 100
+func on_win(perfect_game: bool) -> void:
+	if perfect_game:
+		perfects += 1
+		warning.show_warn("Perfect x" + str(perfects) , Color("#c65197"), Warning.Type.WAVY)
+	else:
+		perfects = 0
+	
+	score += clock_minigame.mod.score + 150 * (perfects + 1)
 	score_label.change_stats(score)
 	clock_minigame.end()
 	
@@ -199,6 +244,7 @@ func on_win() -> void:
 	dialogue_tex.do_dialogue(Globals.DIALOGUE.pick_random())
 
 func on_loss() -> void:
+	stop_music()
 	clock_minigame.end()
 	state = GameState.ENDED
 	lose_screen.appear()
@@ -206,6 +252,7 @@ func on_loss() -> void:
 # Shop function
 ## Open the shop with a random upgrade
 func enter_shop()-> void:
+	play_music(SHOP_MUSIC_PATH)
 	await rect_fade(false)
 	
 	clock_minigame.visible = false
@@ -240,3 +287,32 @@ func new_game(plus: bool) -> void:
 		win_screen.disappear()
 	
 	proceed_game()
+
+
+func play_music(path: String) -> void:
+	if music_path == path:
+		return
+	
+	stop_music()
+	music_path = path
+	start_music(path)
+
+func stop_music() -> void:
+	if music_player:
+		music_player.finished.disconnect(on_music_end)
+		AudioManager.fade_out(music_player)
+		music_player = null
+	
+	music_path = ""
+
+func start_music(path: String) -> void:
+	music_player = AudioManager.play(path, 1.0, 1.0, MUSIC_VOLUME)
+	
+	if music_player:
+		music_player.finished.connect(on_music_end)
+
+func on_music_end() -> void:
+	if music_path.is_empty():
+		return
+	
+	start_music(music_path)
