@@ -1,8 +1,8 @@
 class_name Player extends Node
 
 const DEFAULT_WIDTH = 1.0
-const DEFAULT_SPEED = 30.0
-const DEFAULT_MISS_COOLDOWN = .3
+const DEFAULT_SPEED = 35.0
+const DEFAULT_MISS_COOLDOWN = .4
 const DEFAULT_ATTACK_SPAWN = 2.89
 const DEFAULT_START_HEALTH = 3.0
 const STARTING_MONEY = 0.0
@@ -15,11 +15,13 @@ const MONEY_PER_GAME = 5.0
 @export var bar_speed: float = DEFAULT_SPEED
 @export var miss_cooldown: float = DEFAULT_MISS_COOLDOWN
 @export var attack_spawn: float = DEFAULT_ATTACK_SPAWN
+## Attacks's width shrink rate (1.0 = 1.0 width / sec)
+@export var attack_shrink_rate: float = 1.0
 ## Time where it starts between 0.0 - 11.0
 @export var start_health: float = DEFAULT_START_HEALTH
 @export var win_money: float = MONEY_PER_GAME
 
-var money: float = STARTING_MONEY:
+var money: float = 0.0:
 	set(val):
 		money = val
 		Globals.game.cash_label.change_stats(roundi(val))

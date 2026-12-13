@@ -13,7 +13,7 @@ class_name Clock extends Resource
 @export var defences_damage: float = 1.0
 @export var defences_width: float = 5.0
 ## Defence's width shrink rate (1.0 = 1.0 width / sec)
-@export var defences_shrink_rate: float = 1.0
+@export var defences_shrink_rate: float = 1.25
 ## Randomly chosen every "Defences Spawn" secs
 @export var defences: Array[ClockMinigameMod.BarType] = [
 	ClockMinigameMod.BarType.DEFEND_BAR,

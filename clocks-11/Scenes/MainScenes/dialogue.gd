@@ -11,7 +11,7 @@ var position_hidden: Vector2
 
 
 func _ready() -> void:
-	position_hidden = Vector2(-size.x - 12.0, original_pos.y)
+	position_hidden = Vector2(get_viewport_rect().size.x + 12.0, original_pos.y)
 	visible = false
 
 func do_dialogue(dialogue: String) -> void:

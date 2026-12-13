@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("2_5uxvt")
 clock_sprite = ExtResource("1_c51r2")
-forced_starting_health = 1.0
 defences_spawn = 5.0
-defences_damage = 2.0
-defences = Array[int]([1])
+defences_width = 5.5
+defences_shrink_rate = 0.9
+defences = Array[int]([3, 2])
 metadata/_custom_type_script = "uid://c3qjpt2scir77"

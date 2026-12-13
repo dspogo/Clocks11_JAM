@@ -7,7 +7,7 @@ const CLICK_SFX_PATH = "res://Assets/SFX/Click.mp3"
 const CLOCK_MUSIC_PATH = "res://Assets/Music/13. Magic Temple.mp3"
 const BOOS_MUSIC_PATH = "res://Assets/Music/15. Volcanic Crater.mp3"
 const SHOP_MUSIC_PATH = "res://Assets/Music/10. Dwarven Mine.mp3"
-const MUSIC_VOLUME = -8.0
+const MUSIC_VOLUME = -10.0
 
 # UI Paths
 @onready var main_canvas: CanvasLayer = $CanvasLayer
@@ -31,6 +31,7 @@ const MUSIC_VOLUME = -8.0
 @export var clock_minigame: ClockMinigame
 @export var game_path: GamePath
 @export var shop: Shop
+@export var clock_textures: Array[Texture2D]
 
 enum GameState {WAITING, PLAYING, ENDED, SHOPPING}
 
@@ -41,6 +42,11 @@ var current_level: int = 0
 var next_clock: Clock
 var score: int = 0
 var perfects: int = 0
+
+# After beating all default levels
+var infinite_level: int = 0
+var special_gap: int = 2
+var boss_next: bool = false
 
 var table_tween: Tween
 
@@ -61,6 +67,8 @@ func _ready() -> void:
 	lose_screen.visible = false
 	shop.disappear()
 	on_screen_change()
+	score_label.change_stats(score)
+	cash_label.change_stats(round(player.money))
 	
 	get_viewport().size_changed.connect(on_screen_change)
 	
@@ -81,7 +89,6 @@ func _ready() -> void:
 	lose_screen.button_press.connect(new_game.bind(false))
 	
 	Globals.game_loaded.connect(start, CONNECT_ONE_SHOT)
-
 
 func start() -> void:
 	process_mode = Node.PROCESS_MODE_INHERIT
@@ -135,11 +142,11 @@ func move_table(target: Marker2D) -> void:
 func proceed_game() -> void:
 	print(current_level)
 	
-	if current_level >= game_path.path.size():
-		new_game(true)
-		return
-	
-	var level: GamePathLevel = game_path.path[current_level]
+	var level: GamePathLevel
+	if current_level < game_path.path.size():
+		level = game_path.path[current_level]
+	else:
+		level = make_level()
 	
 	match level.type:
 		#Normal Clock Battle
@@ -248,6 +255,60 @@ func on_loss() -> void:
 	clock_minigame.end()
 	state = GameState.ENDED
 	lose_screen.appear()
+
+## Next level of the endless run: 2-3 clocks, then a shop or boss (alternating)
+func make_level() -> GamePathLevel:
+	var level := GamePathLevel.new()
+	
+	if special_gap <= 0:
+		special_gap = randi_range(2, 3)
+		
+		if boss_next:
+			level.type = GamePathLevel.LevelType.BOSS
+			level.what = make_clock(true)
+			infinite_level += 1
+		else:
+			level.type = GamePathLevel.LevelType.UPGRADE
+		
+		boss_next = not boss_next
+		return level
+	
+	special_gap -= 1
+	level.type = GamePathLevel.LevelType.CLOCK
+	level.what = make_clock(false)
+	infinite_level += 1
+	return level
+
+
+func make_clock(boss: bool) -> Clock:
+	var level: float = float(infinite_level)
+	var boss_mult: float = 1.3 if boss else 1.0
+	
+	var clock: Clock = Clock.new()
+	clock.clock_sprite = clock_textures.pick_random()
+	
+	clock.defences_width = randf_range(clock.defences_width - 1.0, clock.defences_width + 1.0)
+	clock.defences_spawn = maxf(0.7, (3.0 - level * 0.1) * randf_range(0.85, 1.15) / boss_mult)
+	clock.defences_shrink_rate = minf(clock.defences_width * player.bar_speed / 100.0, (1.25 + level * 0.07) * randf_range(0.9, 1.2) * boss_mult)
+	
+	if boss and (level >= 4.0 and randf() < 0.3):
+		clock.forced_starting_health = float(clampi(roundi(8.0 - level * 0.25 - randf_range(0.0, 2.0)), 3, 8))
+	
+	var defences: Array[ClockMinigameMod.BarType] = clock.defences.duplicate()
+	clock.defences.clear()
+	
+	if boss:
+		defences.erase(ClockMinigameMod.BarType.DEFEND_HEALTHY_BAR)
+	
+	defences.shuffle()
+	var count: int = defences.size() if boss else mini(defences.size(), 1 + int(level / 3.0))
+	for i in count:
+		var type: ClockMinigameMod.BarType = defences[i]
+		
+		clock.defences.append(type)
+		
+	return clock
+
 
 # Shop function
 ## Open the shop with a random upgrade

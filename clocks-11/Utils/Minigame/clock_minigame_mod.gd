@@ -2,11 +2,14 @@ class_name ClockMinigameMod extends Node
 
 signal new_bar_notice
 signal hit
+signal multiplier_changed
 
 const MAX_HEALTH = 11.0
 const DEFAULT_DEFENCE_SPAWN = 3.0
 ## Small stop after events for smoother gameplay 
 const EVENT_STOP_TIME = 0.05
+const MUTIPLIER_DOWN_RATE = 0.026
+const MULTIPLIER_COOLDOWN = 1.5
 
 # Bar variable and class
 #Prob better way. To add new don't forget to add in clock class and drawing part.
@@ -38,6 +41,8 @@ enum State {PROGRESS, LOSE, WIN, NULL}
 
 var score: int
 var perfect_game: bool = true
+var multiplier: float = 1.0
+var multiplier_cooldown = 0.0
 ## Defines each bar
 var bars: Array[Bar]
 var player_bar: Bar
@@ -130,6 +135,18 @@ func update(delta: float) -> State:
 	if not process_game_ready:
 		return State.NULL
 	
+	if multiplier_cooldown > 0.0:
+		multiplier_cooldown -= delta
+	else:
+		var real_mult: float = floorf(multiplier)
+		
+		if multiplier > real_mult:
+			multiplier = maxf(multiplier - MUTIPLIER_DOWN_RATE * delta, real_mult)
+		elif real_mult > 1.0:
+			multiplier = real_mult - 0.01
+			multiplier_cooldown = MULTIPLIER_COOLDOWN
+			multiplier_changed.emit(multiplier)
+	
 	var bars_to_erase: Array[Bar]
 	
 	# Main Logic
@@ -147,24 +164,40 @@ func update(delta: float) -> State:
 					bar.position += speed * delta
 			
 			BarType.HIT_BAR:
-				bar.width -= clock.defences_shrink_rate * delta
+				bar.width -= player.attack_shrink_rate * delta
 				
 				if bar.width <= 0.0:
 					
 					bars_to_erase.append(bar)
 			
 			#Removes health if reaches end
-			BarType.DEFEND_BAR, BarType.DEFEND_REVERSE_BAR, BarType.DEFEND_HEALTHY_BAR, BarType.DEFEND_TELEPORT_BAR:
+			BarType.DEFEND_BAR, BarType.DEFEND_REVERSE_BAR, BarType.DEFEND_TELEPORT_BAR:
 				bar.width -= clock.defences_shrink_rate * delta
 				
 				if bar.width <= 0.0:
 					score -= 10
 					health -= 1.0
 					bars_to_erase.append(bar)
+					multiplier_on_miss()
+			
+			BarType.DEFEND_HEALTHY_BAR:
+				bar.width -= (clock.defences_shrink_rate / 2.1) * delta
+				
+				if bar.width <= 0.0:
+					score -= 10
+					health -= 1.0
+					bars_to_erase.append(bar)
+					multiplier_on_miss()
 			
 			BarType.DEFEND_RUNNING_BAR:
-				
+				bar.width -= (clock.defences_shrink_rate / 10) * delta
 				bar.position += speed / 2.2 * delta
+				
+				if bar.width <= 0.0:
+					score -= 10
+					health -= 1.0
+					bars_to_erase.append(bar)
+					multiplier_on_miss()
 		
 		# Make sure bar is inside the interval.
 		if not bar.is_static:
@@ -174,7 +207,7 @@ func update(delta: float) -> State:
 		for bar: Bar in bars_to_erase:
 			bars.erase(bar)
 		
-		perfect_game = false
+		perfect_game = false 
 	
 	# Create new bars
 	defence_spawn_time -= delta
@@ -218,27 +251,28 @@ func action() -> void:
 			match bar.type:
 				
 				BarType.HIT_BAR:
-					score += int(100 - bar.time)
+					add_score(int(100 / bar.time))
 					health += 1.0
 					bars_to_erase.append(bar)
 					hit.emit()
 				
 				BarType.DEFEND_BAR, BarType.DEFEND_HEALTHY_BAR, BarType.DEFEND_RUNNING_BAR:
-					score += int(30 / bar.time)
+					add_score(int(30 / bar.time))
+					
 					bar.strength -= 1
 					if bar.strength <= 0:
 						bars_to_erase.append(bar)
 				
 				# Inverts the direction of the player
 				BarType.DEFEND_REVERSE_BAR:
-					score += int(30 / bar.time)
+					add_score(int(30 / bar.time))
 					bars_to_erase.append(bar)
 					
 					speed = - speed
 				
 				# Teleport to the other half
 				BarType.DEFEND_TELEPORT_BAR:
-					score += int(30 / bar.time)
+					add_score(int(30 / bar.time))
 					bars_to_erase.append(bar)
 					
 					player_bar.position = fposmod(bar.position + 50.0, 100.0)
@@ -247,6 +281,8 @@ func action() -> void:
 			
 	
 	if on_bar:
+		multiplier_on_hit()
+		
 		if bars_to_erase.size():
 			
 			for bar: Bar in bars_to_erase:
@@ -254,3 +290,21 @@ func action() -> void:
 		
 	else: # Players isn't on bar so a miss
 		stop_time = player.miss_cooldown
+
+
+func add_score(val: int) -> void:
+	score += val * floori(multiplier)
+
+func multiplier_on_hit() -> void:
+	multiplier += 0.14
+	multiplier_changed.emit(multiplier)
+	
+	multiplier_cooldown = MULTIPLIER_COOLDOWN
+
+func multiplier_on_miss() -> void:
+	if floori(multiplier) > 1:
+		multiplier = maxf(1.0, floorf(multiplier) - 1.0)
+		
+		multiplier_changed.emit(multiplier)
+	
+	multiplier_cooldown = MULTIPLIER_COOLDOWN

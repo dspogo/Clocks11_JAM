@@ -35,7 +35,7 @@ func change_clock(clock: Clock, animate: bool = false) -> void:
 		center_clock()
 	
 	if not animate or not clock_outer.texture:
-		if clock.clock_sprite:
+		if clock and clock.clock_sprite:
 			clock_outer.texture = clock.clock_sprite
 		return
 	 
