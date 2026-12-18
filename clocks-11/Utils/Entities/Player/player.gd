@@ -4,7 +4,7 @@ const DEFAULT_WIDTH = 1.0
 const DEFAULT_SPEED = 35.0
 const DEFAULT_MISS_COOLDOWN = .4
 const DEFAULT_ATTACK_SPAWN = 2.89
-const DEFAULT_START_HEALTH = 3.0
+const DEFAULT_START_HEALTH = 4.0
 const STARTING_MONEY = 0.0
 const MONEY_PER_GAME = 5.0
 
@@ -21,10 +21,9 @@ const MONEY_PER_GAME = 5.0
 @export var start_health: float = DEFAULT_START_HEALTH
 @export var win_money: float = MONEY_PER_GAME
 
-var money: float = 0.0:
+var money: float = STARTING_MONEY:
 	set(val):
 		money = val
-		Globals.game.cash_label.change_stats(roundi(val))
 
 func reset_stats() -> void:
 	bar_width = DEFAULT_WIDTH

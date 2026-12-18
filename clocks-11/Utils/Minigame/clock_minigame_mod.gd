@@ -296,7 +296,7 @@ func add_score(val: int) -> void:
 	score += val * floori(multiplier)
 
 func multiplier_on_hit() -> void:
-	multiplier += 0.14
+	multiplier += 0.101
 	multiplier_changed.emit(multiplier)
 	
 	multiplier_cooldown = MULTIPLIER_COOLDOWN

@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://p0506e8vtl6x"]
+
+[ext_resource type="Script" uid="uid://dphxud13lb2x" path="res://Scenes/GUI/Shop/shop_2.gd" id="1_b5oie"]
+[ext_resource type="PackedScene" uid="uid://dcnteitd8htpa" path="res://Scenes/GUI/Shop/UpgradeCard.tscn" id="2_b5oie"]
+[ext_resource type="FontFile" uid="uid://bfxhp6pff16kr" path="res://Assets/Fonts/Roundberly.ttf" id="2_c7gel"]
+[ext_resource type="Texture2D" uid="uid://cm6fwowwrcoja" path="res://Assets/Sprite-0003.png" id="3_rkwk1"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_irkmi"]
+texture = ExtResource("3_rkwk1")
+modulate_color = Color(0.8117647, 0.34117648, 0.23529412, 0.7137255)
+
+[node name="Shop" type="Node2D" unique_id=6119290]
+script = ExtResource("1_b5oie")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2146726999]
+
+[node name="Upgrade" type="Control" parent="CanvasLayer" unique_id=1317061464]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -76.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Upgrade" unique_id=685384521]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 121
+alignment = 1
+
+[node name="Upgrade" parent="CanvasLayer/Upgrade/HBoxContainer" unique_id=1146302099 instance=ExtResource("2_b5oie")]
+custom_minimum_size = Vector2(213, 363.04)
+layout_mode = 2
+
+[node name="Upgrade2" parent="CanvasLayer/Upgrade/HBoxContainer" unique_id=1760367301 instance=ExtResource("2_b5oie")]
+custom_minimum_size = Vector2(213, 363.04)
+layout_mode = 2
+
+[node name="Upgrade3" parent="CanvasLayer/Upgrade/HBoxContainer" unique_id=914429929 instance=ExtResource("2_b5oie")]
+custom_minimum_size = Vector2(213, 363.04)
+layout_mode = 2
+
+[node name="Price" type="RichTextLabel" parent="CanvasLayer/Upgrade" unique_id=2003448784]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -126.75
+offset_top = -50.365
+offset_right = 126.75
+offset_bottom = 162.635
+grow_horizontal = 2
+theme_override_colors/default_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 1
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/normal_font = ExtResource("2_c7gel")
+theme_override_font_sizes/normal_font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxTexture_irkmi")
+bbcode_enabled = true
+text = "SHOP
+[wave]  Pick one"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Extra" type="Control" parent="CanvasLayer" unique_id=611964377]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Fade" type="ColorRect" parent="CanvasLayer/Extra" unique_id=960083766]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.07762883, 0.07762881, 0.07762881, 1)

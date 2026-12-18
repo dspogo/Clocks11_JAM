@@ -23,7 +23,7 @@ var song: AudioStreamPlayer
 
 func _ready() -> void:
 	while music:
-		song = AudioManager.play(MUSIC_PATH, 1.0, 1.0, -8.0)
+		song = AudioManager.play(MUSIC_PATH, 1.0, 1.0, -10.0)
 		await song.finished
 
 func _input(event: InputEvent) -> void:

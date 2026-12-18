@@ -5,7 +5,7 @@ enum Stat {BAR_WIDTH, BAR_SPEED, MISS_COOLDOWN, ATTACK_SPAWN, START_HEALTH, WIN_
 @export var upgrade_name: String
 @export_multiline var description: String
 @export var icon: Texture2D
-@export var cost: int = 10
+@export var cost: int = 0
 
 @export var stat: Stat
 ## Amount to add/remove

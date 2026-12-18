@@ -19,7 +19,7 @@ const MUSIC_VOLUME = -10.0
 @onready var lose_screen: EndScreen = $CanvasLayer/MainUI/LoseScreen
 @onready var fade_rect: ColorRect = $CanvasLayer/Extra/Fade
 @onready var score_label: ScoreText = $CanvasLayer/MainUI/Stats/Score
-@onready var cash_label: ScoreText = $CanvasLayer/MainUI/Stats/Cash
+@onready var stats: Control = $CanvasLayer/MainUI/Stats
 @onready var dialogue_tex: TextureRect = $CanvasLayer/MainUI/TextureRect
 
 @onready var bg: Node2D = $Background
@@ -30,7 +30,7 @@ const MUSIC_VOLUME = -10.0
 @export var player: Player
 @export var clock_minigame: ClockMinigame
 @export var game_path: GamePath
-@export var shop: Shop
+@export var shop: Shop2
 @export var clock_textures: Array[Texture2D]
 
 enum GameState {WAITING, PLAYING, ENDED, SHOPPING}
@@ -68,7 +68,6 @@ func _ready() -> void:
 	shop.disappear()
 	on_screen_change()
 	score_label.change_stats(score)
-	cash_label.change_stats(round(player.money))
 	
 	get_viewport().size_changed.connect(on_screen_change)
 	
@@ -89,6 +88,7 @@ func _ready() -> void:
 	lose_screen.button_press.connect(new_game.bind(false))
 	
 	Globals.game_loaded.connect(start, CONNECT_ONE_SHOT)
+
 
 func start() -> void:
 	process_mode = Node.PROCESS_MODE_INHERIT
@@ -317,8 +317,8 @@ func enter_shop()-> void:
 	await rect_fade(false)
 	
 	clock_minigame.visible = false
-	shop.upgrade = player.available_upgrades.upgrades.pick_random()
-	shop.available_upgrades = player.available_upgrades.upgrades.duplicate()
+	stats.visible = false
+	shop.stock_cards()
 	shop.appear()
 	move_table(table_pos2)
 
@@ -327,6 +327,7 @@ func leave_shop() -> void:
 	fade_rect.modulate.a = 1.0
 	shop.disappear()
 	clock_minigame.visible = true
+	stats.visible = true
 	move_table(table_pos1)
 	
 	await rect_fade(true)

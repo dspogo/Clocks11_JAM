@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://dcnteitd8htpa"]
+
+[ext_resource type="Script" uid="uid://bqureyk6251yj" path="res://Scenes/GUI/Shop/upgrade_card.gd" id="1_jr5aq"]
+[ext_resource type="FontFile" uid="uid://bfxhp6pff16kr" path="res://Assets/Fonts/Roundberly.ttf" id="2_vcgnj"]
+[ext_resource type="Texture2D" uid="uid://cm6fwowwrcoja" path="res://Assets/Sprite-0003.png" id="3_87d6s"]
+[ext_resource type="Texture2D" uid="uid://c48mm7jp747cf" path="res://Assets/Upgrades/Upgrade.png" id="4_dpm8q"]
+[ext_resource type="FontFile" uid="uid://dmugi6k46timb" path="res://Assets/Fonts/UFO50Tall.ttf" id="5_ec3wq"]
+[ext_resource type="PackedScene" uid="uid://do6wjmeskudli" path="res://Scenes/GUI/MainMenu/BetterButton.tscn" id="6_5ampr"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cq3ar"]
+texture = ExtResource("3_87d6s")
+modulate_color = Color(0.22352941, 0.2901961, 0.3137255, 0.7137255)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tdac7"]
+texture = ExtResource("3_87d6s")
+modulate_color = Color(0.22352941, 0.2901961, 0.3137255, 0.7137255)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6xvgq"]
+bg_color = Color(0.55455405, 0.554554, 0.5545539, 0.2509804)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Upgrade" type="Control" unique_id=1146302099]
+custom_minimum_size = Vector2(213, 297)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -939.0
+offset_bottom = -287.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_jr5aq")
+
+[node name="UpgradeName" type="RichTextLabel" parent="." unique_id=323980758]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -84.0
+offset_top = -204.0
+offset_right = 85.0
+offset_bottom = -62.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 1
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/normal_font = ExtResource("2_vcgnj")
+theme_override_font_sizes/normal_font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxTexture_cq3ar")
+bbcode_enabled = true
+text = "[wave] UPGRADE"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UpgradeIcon" type="TextureRect" parent="." unique_id=660707706]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -115.78
+offset_right = 100.0
+offset_bottom = 49.22
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_dpm8q")
+stretch_mode = 5
+
+[node name="UpgradeDescription" type="Label" parent="." unique_id=1167361080]
+custom_maximum_size = Vector2(270, -1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -135.0
+offset_top = -100.71
+offset_right = 135.0
+offset_bottom = 247.61002
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = ExtResource("5_ec3wq")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_tdac7")
+text = "Description: asdoiajspodoaksakdas jkhdashk aoija osdjoi jaosoi djoiasjiod ioasidj iodia iodoiasdjoi"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Buy" parent="." unique_id=1268629841 instance=ExtResource("6_5ampr")]
+modulate = Color(0.65882355, 0.7921569, 0.34509805, 1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -97.0
+offset_top = -32.0
+offset_right = 97.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 5
+theme_override_font_sizes/normal_font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxFlat_6xvgq")
+text = "Pick"
+horizontal_alignment = 1
+color_to = Color(0.45882353, 0.654902, 0.2627451, 1)
+color = Color(0.65882355, 0.7921569, 0.34509805, 1)
